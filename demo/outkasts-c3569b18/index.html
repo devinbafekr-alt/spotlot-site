@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OutKasts Barbershop | Website Concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Great haircuts without ridiculous pricing, from barbers who take the work seriously. 6004 Yonge St, North York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script>
+  // Effects mode. If the animation code can't load in time, drop back to a plain page.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('fx');
+    setTimeout(() => { if (!window.__fx) document.documentElement.classList.remove('fx'); }, 8000);
+  }
+</script>
+<style>
+  :root {
+    --ink: #0B0B0C;
+    --ink-2: #16161A;
+    --bone: #F0EDE4;
+    --muted: #A5A29A;
+    --red: #E0242A;
+    --blue: #1D4ED8;
+    --line: rgba(240, 237, 228, .16);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+  body { background: var(--ink); color: var(--bone); font-family: 'DM Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.5; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  h1, h2, h3, .display { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .94; letter-spacing: .005em; }
+  .wrap { padding-inline: clamp(16px, 4vw, 56px); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+  .w { display: inline-block; white-space: nowrap; }
+  .c { display: inline-block; will-change: transform; }
+
+  /* Layer order: colour wash, then the pole, then all text. Nothing sits behind the pole. */
+  #bg { position: fixed; inset: 0; z-index: 0; background: var(--ink); }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+  /* Barber-stripe shutters that sweep across between sections */
+  #wipe { display: none; }
+  .fx #wipe { display: block; position: fixed; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
+  #wipe div { position: absolute; inset: -6% -14%; display: flex; transform: skewX(-9deg); }
+  #wipe i { flex: 1; will-change: transform; }
+  #wipe i:nth-child(4n+1) { background: var(--red); }
+  #wipe i:nth-child(2n) { background: var(--bone); }
+  #wipe i:nth-child(4n+3) { background: var(--blue); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: #fff; color: var(--ink); }
+  .btn-ghost { border: 1.5px solid var(--line); color: var(--bone); }
+  .btn-ghost:hover { background: var(--bone); color: var(--ink); }
+
+  /* Nav */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 4vw, 56px); transition: background .25s ease; }
+  .nav.solid { background: rgba(11, 11, 12, .86); backdrop-filter: blur(10px); }
+  .nav .logo { width: 124px; height: 44px; }
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: 1px solid rgba(240, 237, 228, .5); border-radius: 999px; padding: 3px 9px; }
+  .nav .logo img { object-fit: contain; object-position: left; filter: invert(1); }
+  .nav ul { display: flex; gap: 26px; list-style: none; padding: 0; font-size: 15px; font-weight: 500; }
+  .nav ul a { text-decoration: none; opacity: .8; }
+  .nav ul a:hover { opacity: 1; }
+  .nav .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* Pinned opening: hero and the three words share one screen */
+  .scene { position: relative; z-index: 2; }
+  .panel { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .fx .scene { height: 100svh; overflow: hidden; }
+  .fx .panel { position: absolute; inset: 0; min-height: 0; }
+  .fx .word { visibility: hidden; }
+
+  .hero { justify-content: space-between; padding-top: 84px; padding-bottom: clamp(24px, 4vh, 44px); }
+  .hero-type { flex: 1; display: flex; flex-direction: column; justify-content: center; font-size: min(14vw, 19svh); line-height: .92; user-select: none; }
+  .line { display: block; overflow: hidden; padding-top: .05em; width: max-content; max-width: 100%; }
+  .line.red { color: var(--red); }
+  .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .hero-foot p { max-width: 400px; font-size: clamp(17px, 1.5vw, 20px); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #666; }
+  .dot.on { background: #35D07F; box-shadow: 0 0 0 4px rgba(53, 208, 127, .22); }
+
+  .word .eyebrow { color: var(--bone); }
+  .word h2 { font-size: 14vw; margin: 10px 0 16px; }
+  .word p { font-size: clamp(19px, 1.8vw, 26px); max-width: 520px; }
+  .word.right { align-items: flex-end; text-align: right; }
+
+  /* Crossing marquee bands */
+  .bands { position: relative; z-index: 3; background: var(--ink); overflow: hidden; padding-block: clamp(36px, 6vw, 80px); }
+  .marquee { white-space: nowrap; padding: 12px 0; font-family: 'Anton', Impact, sans-serif; font-size: clamp(26px, 4.4vw, 64px); text-transform: uppercase; }
+  .marquee.a { background: var(--red); color: #fff; transform: rotate(-3deg) scale(1.08); position: relative; z-index: 1; }
+  .marquee.b { background: var(--bone); color: var(--ink); transform: rotate(2.5deg) scale(1.08); margin-top: -8px; }
+  .marquee div { display: inline-block; animation: slide 26s linear infinite; }
+  .marquee.b div { animation-direction: reverse; }
+  .marquee span { padding-inline: 22px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Solid sections */
+  .solid-sec { position: relative; z-index: 3; background: var(--ink); }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; padding-block: clamp(56px, 8vw, 110px) 28px; }
+  .sec-head h2 { font-size: clamp(56px, 9vw, 150px); }
+  .sec-head p { color: var(--muted); max-width: 340px; }
+
+  /* Work */
+  .work { overflow: hidden; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 26px; }
+  .tags span { border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 500; }
+  .track { display: flex; gap: clamp(10px, 1.4vw, 20px); padding-inline: clamp(16px, 4vw, 56px); padding-bottom: clamp(40px, 6vw, 80px); width: max-content; }
+  .shot { width: clamp(280px, 34vw, 520px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--ink-2); flex: none; }
+  .shot img { transition: transform .6s ease; }
+  .shot:hover img { transform: scale(1.05); }
+  @media (min-width: 761px) {
+    .fx .work { height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    .fx .work .sec-head { padding-block: 84px 18px; }
+    .fx .work .tags { padding-bottom: 18px; }
+    .fx .work .track { padding-bottom: 0; }
+    .fx .shot { width: auto; height: min(56svh, 44vw); }
+  }
+  @media (max-width: 760px) {
+    .work-scroll { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .shot { width: 78vw; scroll-snap-align: center; }
+  }
+
+  /* Barbers */
+  #barbers { overflow-x: clip; }
+  .barbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 20px); padding-bottom: clamp(60px, 8vw, 110px); perspective: 1400px; }
+  .barber { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; text-decoration: none; background: var(--ink-2); }
+  .barber img { transition: transform .6s ease, filter .4s ease; filter: grayscale(1) contrast(1.05); }
+  .barber:hover img, .barber:focus-visible img { transform: scale(1.04); filter: none; }
+  .barber::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); }
+  .barber div { position: absolute; left: 18px; right: 18px; bottom: 16px; z-index: 1; }
+  .barber h3 { font-size: clamp(34px, 4vw, 62px); }
+  .barber span { font-size: 14px; color: #D8D5CC; }
+
+  /* Find us */
+  .find { background: var(--bone); color: var(--ink); overflow: hidden; }
+  .find-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 80px); padding-block: clamp(84px, 8vw, 110px); }
+  .find h2 { font-size: clamp(60px, 10vw, 170px); margin: 10px 0 18px; }
+  .callout { display: flex; gap: 12px; align-items: flex-start; background: var(--ink); color: var(--bone); padding: 16px 18px; border-radius: 10px; font-weight: 500; max-width: 480px; margin-bottom: 22px; }
+  .callout b { color: #FFB4B6; }
+  .find .btn-ghost { border-color: rgba(11, 11, 12, .3); color: var(--ink); }
+  .find .btn-ghost:hover { background: var(--ink); color: var(--bone); }
+  .find-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  caption { text-align: left; font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: 32px; padding-bottom: 12px; }
+  td { padding: 12px 0; border-top: 1px solid rgba(11, 11, 12, .18); }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.today td { font-weight: 700; color: var(--red); }
+
+  /* Models */
+  .models { background: var(--red); color: #fff; padding-block: clamp(48px, 7vw, 90px); text-align: center; overflow: hidden; }
+  .fx .models { height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .models h2 { font-size: clamp(54px, 10.5vw, 180px); margin-bottom: 16px; }
+  .models p { max-width: 560px; margin: 0 auto 22px; }
+  .models .btn { background: #fff; color: var(--ink); }
+  .models .btn:hover { background: var(--ink); color: #fff; }
+
+  /* Sister shop + footer */
+  .sister { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-block: 34px; border-bottom: 1px solid var(--line); }
+  .sister img { width: 130px; height: 50px; object-fit: contain; background: var(--bone); padding: 6px 10px; border-radius: 8px; }
+  footer { padding-block: 28px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { margin-right: 16px; }
+  .concept { display: block; margin-top: 6px; font-size: 12px; opacity: .75; }
+  .book-bar { display: none; }
+
+  @media (min-width: 761px) { br.phone { display: none; } }
+  @media (max-width: 760px) {
+    br.big { display: none; }
+    .hero { padding-bottom: 86px; }
+    .hero-type { flex: none; font-size: 18vw; margin-top: 12px; }
+    .hero-foot { margin-top: auto; }
+    .hero-foot .hero-cta { display: none; }
+    .word, .word.right { justify-content: flex-start; padding-top: 14svh; align-items: flex-start; text-align: left; }
+    .word h2 { font-size: 19vw; }
+    .barbers { grid-template-columns: repeat(2, 1fr); }
+    .barber div { left: 12px; right: 12px; bottom: 10px; }
+    .barber span { font-size: 12px; word-break: break-all; }
+    .find-grid { grid-template-columns: 1fr; }
+    #work, #barbers, #find { scroll-margin-top: 72px; }
+    .book-bar { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+    .nav .btn { display: none; }
+    footer { padding-bottom: 96px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee div { animation: none; }
+    .btn, .shot img, .barber img { transition: none; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div id="bg"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-left"><a class="logo" href="#top" aria-label="OutKasts Barbershop home"><img data-src="/logos/outkasts.png" alt="OutKasts Barbershop"></a><span class="tag">Concept</span></div>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#barbers">Barbers</a></li>
+    <li><a href="#models">Models Wanted</a></li>
+    <li><a href="#find">Location</a></li>
+  </ul>
+  <a class="btn btn-red" href="https://getsquire.com/booking/brands/outkasts-barbershop">Book Now</a>
+</nav>
+
+<main id="top">
+  <section class="scene" id="scene">
+    <div class="panel hero wrap" id="hero">
+      <h1 class="hero-type" aria-label="Your next haircut starts here.">
+        <span class="line" data-split>Your next</span>
+        <span class="line red" data-split>Haircut</span>
+        <span class="line" data-split>Starts<br class="big"> here.</span>
+      </h1>
+      <div class="hero-foot">
+        <div>
+          <div class="status"><span class="dot" id="dot"></span><span id="status">6004 Yonge St, North York</span></div>
+          <p>Great haircuts without ridiculous pricing, from barbers who take the work seriously.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="https://getsquire.com/booking/brands/outkasts-barbershop">Book your cut</a>
+          <a class="btn btn-ghost" href="tel:+16474964233">(647) 496-4233</a>
+        </div>
+      </div>
+    </div>
+
+    <article class="panel word wrap">
+      <div class="eyebrow">Why OutKasts / 01</div>
+      <h2 data-split>Affordable</h2>
+      <p>Great haircuts without breaking the bank.</p>
+    </article>
+    <article class="panel word wrap right">
+      <div class="eyebrow">Why OutKasts / 02</div>
+      <h2 data-split>Respect</h2>
+      <p>Every customer gets treated with respect.</p>
+    </article>
+    <article class="panel word wrap">
+      <div class="eyebrow">Why OutKasts / 03</div>
+      <h2 data-split>Growth</h2>
+      <p>A place where talented barbers develop and build clientele.</p>
+    </article>
+  </section>
+
+  <div class="bands" aria-hidden="true">
+    <div class="marquee a"><div>
+      <span>Affordable</span><span>✂</span><span>Skilled</span><span>✂</span><span>Consistent</span><span>✂</span><span>Fades</span><span>✂</span><span>Tapers</span><span>✂</span><span>Scissor work</span><span>✂</span><span>Beards</span><span>✂</span>
+      <span>Affordable</span><span>✂</span><span>Skilled</span><span>✂</span><span>Consistent</span><span>✂</span><span>Fades</span><span>✂</span><span>Tapers</span><span>✂</span><span>Scissor work</span><span>✂</span><span>Beards</span><span>✂</span>
+    </div></div>
+    <div class="marquee b"><div>
+      <span>Fade</span><span>✂</span><span>Taper</span><span>✂</span><span>Scissor Cut</span><span>✂</span><span>Beard</span><span>✂</span><span>Lineup</span><span>✂</span><span>Design</span><span>✂</span><span>Fade</span><span>✂</span><span>Taper</span><span>✂</span>
+      <span>Fade</span><span>✂</span><span>Taper</span><span>✂</span><span>Scissor Cut</span><span>✂</span><span>Beard</span><span>✂</span><span>Lineup</span><span>✂</span><span>Design</span><span>✂</span><span>Fade</span><span>✂</span><span>Taper</span><span>✂</span>
+    </div></div>
+  </div>
+
+  <section class="solid-sec work" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-split>Our work</h2>
+        <p>Fades, tapers, scissor work and beard detailing.</p>
+      </div>
+      <div class="tags"><span>Fade</span><span>Taper</span><span>Scissor Cut</span><span>Beard</span><span>Lineup</span><span>Design</span></div>
+    </div>
+    <div class="work-scroll" id="workScroll">
+      <div class="track" id="track">
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/_MG_8890.JPG" alt="Haircut by an OutKasts barber"></figure>
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/_MG_8850.JPG" alt="Haircut by an OutKasts barber"></figure>
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/_MG_8866.JPG" alt="Haircut by an OutKasts barber"></figure>
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/eraj.JPG" alt="Haircut by an OutKasts barber"></figure>
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/_MG_8775.JPG" alt="Haircut by an OutKasts barber"></figure>
+        <figure class="shot"><img loading="lazy" data-src="/outkasts/portfolio/DSC08269.JPG" alt="Haircut by an OutKasts barber"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid-sec wrap" id="barbers">
+    <div class="sec-head">
+      <h2 data-split>Our barbers</h2>
+      <p>Six barbers. One shop. No shortage of skill.</p>
+    </div>
+    <div class="barbers">
+      <a class="barber" href="https://www.instagram.com/fadeson8th/"><img loading="lazy" data-src="/outkasts/barbers/andrew.jpeg" alt="Andrew L."><div><h3>Andrew L.</h3><span>@fadeson8th</span></div></a>
+      <a class="barber" href="https://www.instagram.com/eraj_fadeit/"><img loading="lazy" data-src="/outkasts/portfolio/DSC08265.JPG" alt="Eraj"><div><h3>Eraj</h3><span>@eraj_fadeit</span></div></a>
+      <a class="barber" href="https://www.instagram.com/elham_scissorhandz/"><img loading="lazy" data-src="/outkasts/barbers/elham.JPG" alt="Elham"><div><h3>Elham</h3><span>@elham_scissorhandz</span></div></a>
+      <a class="barber" href="https://www.instagram.com/cruzin.cutz/"><img loading="lazy" data-src="/outkasts/barbers/Jordan.jpg" alt="Jordan"><div><h3>Jordan</h3><span>@cruzin.cutz</span></div></a>
+      <a class="barber" href="https://www.instagram.com/cutzzbynk_/"><img loading="lazy" data-src="/outkasts/barbers/kyl.jpeg" alt="Kyle"><div><h3>Kyle</h3><span>@cutzzbynk_</span></div></a>
+      <a class="barber" href="https://www.instagram.com/kenzo.kuts/"><img loading="lazy" data-src="/outkasts/barbers/Kenzo.jpg" alt="Kenzo"><div><h3>Kenzo</h3><span>@kenzo.kuts</span></div></a>
+    </div>
+  </section>
+
+  <section class="solid-sec find" id="find">
+    <div class="wrap find-grid">
+      <div>
+        <div class="eyebrow">Find us</div>
+        <h2><span class="find-l" style="display:block">6004</span><span class="find-l" style="display:block">Yonge St</span></h2>
+        <div class="callout"><span aria-hidden="true">↩</span><span><b>Entrance is at the back of the building.</b> Easy to miss from the street. North York, ON M2M 3V9.</span></div>
+        <div class="find-cta">
+          <a class="btn btn-red" href="https://getsquire.com/booking/brands/outkasts-barbershop">Book now</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=6004+Yonge+St+North+York+ON+M2M+3V9">Directions</a>
+          <a class="btn btn-ghost" href="tel:+16474964233">(647) 496-4233</a>
+          <a class="btn btn-ghost" href="mailto:outkastsbarbershop@gmail.com">Email</a>
+        </div>
+      </div>
+      <table>
+        <caption>Hours</caption>
+        <tbody id="hours">
+          <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+          <tr data-d="2"><td>Tuesday</td><td>10:00 AM – 8:30 PM</td></tr>
+          <tr data-d="3"><td>Wednesday</td><td>10:00 AM – 8:30 PM</td></tr>
+          <tr data-d="4"><td>Thursday</td><td>10:00 AM – 8:30 PM</td></tr>
+          <tr data-d="5"><td>Friday</td><td>10:00 AM – 8:30 PM</td></tr>
+          <tr data-d="6"><td>Saturday</td><td>11:00 AM – 7:00 PM</td></tr>
+          <tr data-d="0"><td>Sunday</td><td>11:00 AM – 5:30 PM</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="solid-sec models wrap" id="models">
+    <h2 id="modelsTitle">Models wanted</h2>
+    <div id="modelsBody">
+      <p>Free cut. Real training. Limited spots. 18+.</p>
+      <a class="btn" href="https://www.outkastsbarbershop.com/#models">Apply to be a model</a>
+    </div>
+  </section>
+
+  <section class="solid-sec wrap">
+    <div class="sister">
+      <div><img loading="lazy" data-src="/logos/khuttzz.png" alt="KHUTTZZ"></div>
+      <p>KHUTTZZ, our next-level shop in Thornhill. Same team, sharper experience.</p>
+    </div>
+    <footer>
+      <div>
+        © OutKasts Barbershop, North York
+        <span class="concept">Concept redesign for review. Not the official website.</span>
+      </div>
+      <div>
+        <a href="https://www.instagram.com/outkastsbarbershop">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61555421793055">Facebook</a>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<a class="btn btn-red book-bar" href="https://getsquire.com/booking/brands/outkasts-barbershop">Book your cut</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  // Photos come from the shop's own site through its image optimizer.
+  const BASE = 'https://www.outkastsbarbershop.com/_next/image';
+  document.querySelectorAll('img[data-src]').forEach((img) => {
+    const u = encodeURIComponent(img.dataset.src);
+    img.src = `${BASE}?url=${u}&w=1080&q=75`;
+    img.srcset = `${BASE}?url=${u}&w=640&q=75 640w, ${BASE}?url=${u}&w=1080&q=75 1080w`;
+    img.sizes = '(max-width: 760px) 80vw, 34vw';
+  });
+
+  // Live open/closed and today's row, in Toronto time.
+  const HOURS = { 0: [11, 17.5], 1: null, 2: [10, 20.5], 3: [10, 20.5], 4: [10, 20.5], 5: [10, 20.5], 6: [11, 19] };
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+  const get = (t) => parts.find((p) => p.type === t).value;
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const now = (+get('hour') % 24) + +get('minute') / 60;
+  const today = HOURS[day];
+  const open = today && now >= today[0] && now < today[1];
+  document.querySelector(`#hours tr[data-d="${day}"]`)?.classList.add('today');
+  const label = (h) => { const hr = Math.floor(h), m = h % 1 ? ':30' : ''; return `${hr > 12 ? hr - 12 : hr}${m} ${hr >= 12 ? 'PM' : 'AM'}`; };
+  document.getElementById('status').textContent = open ? `Open now, until ${label(today[1])} · 6004 Yonge St` : '6004 Yonge St, North York';
+  if (open) document.getElementById('dot').classList.add('on');
+
+  // Plain-page nav background; effects mode handles this itself.
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => {
+    if (!document.documentElement.classList.contains('fx')) nav.classList.toggle('solid', scrollY > 40);
+  }, { passive: true });
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  const fx = document.documentElement.classList.contains('fx') && window.gsap && window.ScrollTrigger;
+  const canvas = document.getElementById('stage');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch {
+    canvas.remove();
+  }
+
+  // Everything the pole does on screen is driven from this one object.
+  const state = { side: 1, y: 0, drop: fx ? 9 : 0, tilt: -0.14, scale: 1, spin: 0.25, zoom: 0 };
+  let baseScale = 1, restX = 0, restY = 0;
+
+  let scene, camera, pole, stripes, clip, seeds = [], dummy;
+  const COUNT = fx ? 90 : 0;
+
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    camera.position.set(0, 0, 9);
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(3, 4, 5);
+    const rim = new THREE.DirectionalLight(0xff3b3b, 3);
+    rim.position.set(-4, 1, -3);
+    scene.add(key, rim);
+
+    // Seamless diagonal stripes: red, white, blue, white.
+    const size = 1024;
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(size, size);
+    const bands = [[224, 36, 42], [245, 242, 235], [29, 78, 216], [245, 242, 235]];
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const t = (((x / size + y / size) * 2) % 1) * 4;
+        const n = Math.floor(t);
+        const a = bands[(n + 3) % 4], b = bands[n];
+        // Soften each band edge so the stripes stay clean when the pole fills the screen.
+        const m = Math.min((t - n) / 0.02, 1);
+        const i = (y * size + x) * 4;
+        img.data[i] = a[0] + (b[0] - a[0]) * m; img.data[i + 1] = a[1] + (b[1] - a[1]) * m; img.data[i + 2] = a[2] + (b[2] - a[2]) * m; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    stripes = new THREE.CanvasTexture(c);
+    stripes.wrapS = stripes.wrapT = THREE.RepeatWrapping;
+    stripes.repeat.set(1, 1.1);
+    stripes.colorSpace = THREE.SRGBColorSpace;
+    stripes.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    pole = new THREE.Group();
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xe8e8ea, metalness: 1, roughness: 0.2, envMapIntensity: 2.2 });
+
+    pole.add(new THREE.Mesh(
+      new THREE.CylinderGeometry(0.58, 0.58, 3.5, 96, 1, true),
+      new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.32, metalness: 0.05, emissive: 0x111111 }),
+    ));
+    pole.add(new THREE.Mesh(
+      new THREE.CylinderGeometry(0.72, 0.72, 3.5, 96, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.03, metalness: 0, envMapIntensity: 2.2, side: THREE.DoubleSide, depthWrite: false }),
+    ));
+
+    // Chrome caps turned from a profile (bottom to top, so normals face out); bottom cap is the top flipped.
+    const profile = [[0.8, 0], [0.8, 0.06], [0.78, 0.14], [0.84, 0.2], [0.84, 0.34], [0.78, 0.48], [0.62, 0.62], [0.34, 0.72], [0, 0.72]]
+      .map(([x, y]) => new THREE.Vector2(x, y));
+    const capGeo = new THREE.LatheGeometry(profile, 96);
+    const top = new THREE.Mesh(capGeo, chrome);
+    top.position.y = 1.75;
+    const bottom = new THREE.Mesh(capGeo, chrome);
+    bottom.rotation.x = Math.PI;
+    bottom.position.y = -1.75;
+    pole.add(top, bottom);
+
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.26, 48, 32), chrome);
+    ball.position.y = 2.68;
+    const ballLow = ball.clone();
+    ballLow.position.y = -2.68;
+    pole.add(ball, ballLow);
+    scene.add(pole);
+
+    // Falling hair clippings.
+    clip = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.003, 0.007, 0.1, 5),
+      new THREE.MeshStandardMaterial({ color: 0x8a867d, roughness: 0.8 }),
+      COUNT,
+    );
+    seeds = Array.from({ length: COUNT }, () => ({
+      x: (Math.random() - 0.5) * 11, y: (Math.random() - 0.5) * 8, z: (Math.random() - 0.5) * 5 - 1,
+      r: Math.random() * Math.PI * 2, v: 0.12 + Math.random() * 0.3, s: 0.6 + Math.random() * 1.3,
+    }));
+    scene.add(clip);
+    dummy = new THREE.Object3D();
+  }
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    const narrow = w < 761;
+    const visibleW = 5.16 * (w / h);
+    baseScale = narrow ? 0.38 : 0.76;
+    restX = narrow ? 0 : visibleW * 0.27;
+    restY = narrow ? -0.4 : 0;
+    if (renderer) {
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', (e) => {
+    mx = e.clientX / innerWidth - 0.5;
+    my = e.clientY / innerHeight - 0.5;
+  }, { passive: true });
+
+  // Scroll speed feeds the hair, the stripes, the marquees and the gallery skew.
+  let lastY = scrollY, velocity = 0, kick = 0, last = performance.now(), sceneEnd = Infinity;
+  const marquees = [...document.querySelectorAll('.marquee div')].flatMap((el) => el.getAnimations());
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let skewTo = null, slowFrames = 0;
+
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000, 0.05);
+    // Struggling device: render the pole at lower resolution.
+    slowFrames = t - last > 40 ? slowFrames + 1 : 0;
+    if (slowFrames > 30 && renderer && renderer.getPixelRatio() > 1) {
+      renderer.setPixelRatio(1);
+      renderer.setSize(innerWidth, innerHeight, false);
+    }
+    last = t;
+    const dy = scrollY - lastY;
+    lastY = scrollY;
+    velocity += (dy * 0.012 - velocity) * 0.12;
+    kick *= 0.94;
+    const speed = Math.abs(velocity);
+
+    marquees.forEach((a) => { a.playbackRate = 1 + Math.min(speed * 5, 9); });
+    if (skewTo) skewTo(gsap.utils.clamp(-14, 14, velocity * -5));
+
+    const live = scrollY < sceneEnd + innerHeight;
+    if (renderer) canvas.style.visibility = live ? 'visible' : 'hidden';
+    if (renderer && live) {
+      const z = state.zoom, free = 1 - z;
+      stripes.offset.y -= dt * (state.spin + speed * 1.2);
+      pole.position.set(
+        (state.side * restX + mx * 0.3) * free,
+        (restY + state.y + state.drop - my * 0.18 + Math.sin(t * 0.0009) * 0.05) * free + state.drop * z,
+        0,
+      );
+      pole.rotation.z = (state.tilt + mx * 0.08) * free;
+      pole.rotation.x = my * 0.1 * free;
+      pole.scale.setScalar(lerp(baseScale * state.scale, 8.5, z));
+
+      for (let i = 0; i < COUNT; i++) {
+        const s = seeds[i];
+        s.y -= dt * (s.v + speed * 1.4 + kick * 9);
+        s.r += dt * (s.v * 2 + kick * 12);
+        if (s.y < -4.5) { s.y = 4.5; s.x = (Math.random() - 0.5) * 11; }
+        dummy.position.set(s.x, s.y, s.z);
+        dummy.rotation.set(s.r, s.r * 0.7, s.r * 1.3);
+        dummy.scale.setScalar(s.s);
+        dummy.updateMatrix();
+        clip.setMatrixAt(i, dummy.matrix);
+      }
+      if (COUNT) clip.instanceMatrix.needsUpdate = true;
+      renderer.render(scene, camera);
+    }
+    if (fx) requestAnimationFrame(frame);
+  }
+
+  if (!fx) {
+    document.documentElement.classList.remove('fx');
+    frame(performance.now());
+  } else {
+    window.__fx = true;
+    history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    gsap.registerPlugin(ScrollTrigger);
+    // Keep real-time speed on slow devices instead of playing in slow motion.
+    gsap.ticker.lagSmoothing(0);
+    skewTo = gsap.quickTo('#workScroll', 'skewX', { duration: 0.35, ease: 'power2.out' });
+    if (innerWidth < 761) skewTo = null;
+
+    // Split words into letters so each one can move on its own.
+    const split = (el) => {
+      el.setAttribute('aria-label', el.textContent.trim());
+      [...el.childNodes].forEach((n) => {
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span');
+          w.className = 'w';
+          w.setAttribute('aria-hidden', 'true');
+          [...part].forEach((ch) => {
+            const c = document.createElement('span');
+            c.className = 'c';
+            c.textContent = ch;
+            w.append(c);
+          });
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+      return [...el.querySelectorAll('.c')];
+    };
+    document.querySelectorAll('[data-split]').forEach(split);
+    const r = gsap.utils.random;
+
+    // Load-in: shutters fly away, the pole drops and lands, letters punch up.
+    const bars = gsap.utils.toArray('#wipe i');
+    const heroChars = gsap.utils.toArray('#hero .c');
+    gsap.set(heroChars, { yPercent: 115, rotation: () => r(-14, 14) });
+    gsap.set('.hero-foot', { y: 50, opacity: 0 });
+    gsap.set('#nav', { y: -90 });
+    gsap.timeline({ delay: 0.15 })
+      .to(bars, { yPercent: -102, duration: 0.8, stagger: 0.05, ease: 'power4.inOut' }, 0)
+      .to(state, { drop: 0, duration: 1.2, ease: 'bounce.out', onUpdate() { if (state.drop < 0.02 && !kick) kick = 1; } }, 0.25)
+      .to(heroChars, { yPercent: 0, rotation: 0, duration: 0.8, stagger: 0.03, ease: 'back.out(1.8)' }, 0.5)
+      .to('#nav', { y: 0, duration: 0.7, ease: 'power3.out' }, 0.9)
+      .to('.hero-foot', { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, 1);
+
+    // Opening scroll: fly into the pole, come out the other side, slam each word in.
+    const words = gsap.utils.toArray('.word');
+    const main = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#scene', start: 'top top', end: '+=700%', pin: true, scrub: 0.5, anticipatePin: 1 },
+    });
+    const lines = gsap.utils.toArray('#hero .line');
+    main
+      .to(lines[0], { xPercent: -160, skewX: -25, duration: 0.9, ease: 'power2.in' }, 0)
+      .to(lines[1], { xPercent: 220, skewX: 25, duration: 0.9, ease: 'power2.in' }, 0.05)
+      .to(lines[2], { xPercent: -160, skewX: -25, duration: 0.9, ease: 'power2.in' }, 0.1)
+      .fromTo('.hero-foot', { y: 0, opacity: 1 }, { y: 90, opacity: 0, duration: 0.5, ease: 'power2.in', immediateRender: false }, 0)
+      .to(state, { zoom: 1, spin: 3.2, duration: 1.2, ease: 'power3.in' }, 0)
+      .set('#hero', { autoAlpha: 0 }, 1.15)
+      .to(state, { zoom: 0, spin: 0.7, tilt: Math.PI * 2 - 0.2, duration: 1.1, ease: 'power3.out' }, 1.35);
+
+    const slamIn = (i, at) => {
+      const p = words[i];
+      const chars = p.querySelectorAll('.c');
+      main
+        .set(p, { autoAlpha: 1 }, at)
+        .fromTo(chars, { yPercent: 170, scale: 3, rotation: () => r(-50, 50), opacity: 0 }, { yPercent: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.5, stagger: 0.035, ease: 'back.out(1.6)' }, at)
+        .fromTo(p.querySelectorAll('.eyebrow, p'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, at + 0.3);
+    };
+    const blowOut = (i, at) => {
+      const p = words[i];
+      main
+        .to(p.querySelectorAll('.c'), { x: () => r(-900, 900), y: () => r(-600, 600), rotation: () => r(-220, 220), scale: () => r(0.4, 2.2), opacity: 0, duration: 0.6, stagger: 0.012, ease: 'power2.in' }, at)
+        .to(p.querySelectorAll('.eyebrow, p'), { opacity: 0, y: -40, duration: 0.3, ease: 'power2.in' }, at)
+        .set(p, { autoAlpha: 0 }, at + 0.75);
+    };
+    const narrowNow = innerWidth < 761;
+
+    main.to(state, { y: narrowNow ? -0.5 : 0, scale: narrowNow ? 0.9 : 1, duration: 1 }, 1.35);
+    slamIn(0, 1.75);
+    blowOut(0, 3.3);
+    main
+      .to('#bg', { backgroundColor: '#B5141A', duration: 0.7, ease: 'power2.inOut' }, 3.4)
+      .to(state, { side: -1, tilt: Math.PI * 4 + 0.2, spin: 2, duration: 1, ease: 'power2.inOut' }, 3.3)
+      .to(state, { spin: 0.7, duration: 0.5 }, 4.3);
+    slamIn(1, 3.9);
+    blowOut(1, 5.4);
+    main
+      .to('#bg', { backgroundColor: '#14309C', duration: 0.7, ease: 'power2.inOut' }, 5.5)
+      .to(state, { side: 1, tilt: Math.PI * 6 - 0.2, spin: 2, duration: 1, ease: 'power2.inOut' }, 5.4)
+      .to(state, { spin: 0.7, duration: 0.5 }, 6.4);
+    slamIn(2, 6);
+    blowOut(2, 7.5);
+    main
+      .to('#bg', { backgroundColor: '#0B0B0C', duration: 0.6 }, 7.5)
+      .to(state, { y: 9, tilt: Math.PI * 8, spin: 4, duration: 0.9, ease: 'power3.in' }, 7.5)
+      .to({}, { duration: 0.1 }, 8.4);
+
+    sceneEnd = main.scrollTrigger.end;
+
+    ScrollTrigger.create({ start: () => main.scrollTrigger.end, end: 'max', toggleClass: { targets: '#nav', className: 'solid' } });
+    ScrollTrigger.addEventListener('refresh', () => { sceneEnd = main.scrollTrigger.end; });
+
+    // Stripe shutters sweep the screen on the way into a section.
+    const wipe = (trigger) => gsap.timeline({ scrollTrigger: { trigger, start: 'top 95%', end: 'top 5%', scrub: 0.3 } })
+      .fromTo(bars, { yPercent: 102 }, { yPercent: 0, duration: 0.5, stagger: 0.03, ease: 'power2.in', immediateRender: false })
+      .to(bars, { yPercent: -102, duration: 0.5, stagger: 0.03, ease: 'power2.out' });
+
+    const slamHead = (selector) => {
+      const el = document.querySelector(selector);
+      gsap.fromTo(el.querySelectorAll('.c'),
+        { yPercent: 150, rotation: () => r(-35, 35), scale: 2, opacity: 0 },
+        { yPercent: 0, rotation: 0, scale: 1, opacity: 1, stagger: 0.04, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: 'top 75%', end: 'top 30%', scrub: 0.5 } });
+    };
+
+    wipe('#work');
+    slamHead('#work .sec-head h2');
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 761px)', () => {
+      // Pinned sideways gallery: photos swing in as they arrive, and the row leans with scroll speed.
+      const track = document.getElementById('track');
+      const distance = () => Math.max(0, track.scrollWidth - innerWidth);
+      const slide = gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: { trigger: '#work', start: 'top top', end: () => `+=${distance() * 1.4}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+      });
+      gsap.utils.toArray('.shot').forEach((el, i) => {
+        gsap.fromTo(el,
+          { yPercent: i % 2 ? 26 : -26, rotation: i % 2 ? 9 : -9, scale: 0.72 },
+          { yPercent: 0, rotation: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: slide, start: 'left 105%', end: 'left 45%', scrub: true } });
+      });
+    });
+    mm.add('(max-width: 760px)', () => {
+      gsap.fromTo('.shot', { y: 120, rotation: 6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#track', start: 'top 85%', once: true } });
+    });
+
+    wipe('#barbers');
+    slamHead('#barbers .sec-head h2');
+
+    // Barber cards swing up off their back edge, from alternating sides.
+    gsap.utils.toArray('.barber').forEach((el, i) => {
+      gsap.fromTo(el,
+        { y: 240, x: i % 2 ? 120 : -120, rotationX: -75, rotationZ: i % 2 ? 8 : -8, opacity: 0, transformOrigin: '50% 100%' },
+        { y: 0, x: 0, rotationX: 0, rotationZ: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 108%', end: 'top 58%', scrub: 0.6 } });
+    });
+
+    // Location bursts open from the bottom as a growing circle.
+    gsap.fromTo('#find',
+      { clipPath: 'circle(0% at 50% 100%)' },
+      { clipPath: 'circle(150% at 50% 100%)', ease: 'power1.in', scrollTrigger: { trigger: '#find', start: 'top 100%', end: 'top 15%', scrub: 0.5 } });
+    gsap.utils.toArray('.find-l').forEach((el, i) => {
+      gsap.fromTo(el, { xPercent: i ? 110 : -110 }, { xPercent: 0, ease: 'power3.out', scrollTrigger: { trigger: '#find', start: 'top 60%', end: 'top 5%', scrub: 0.5 } });
+    });
+    gsap.fromTo('#hours tr', { x: 140, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '#hours', start: 'top 90%', end: 'top 45%', scrub: 0.5 } });
+
+    // Models: the words crash in from huge and the screen holds on them.
+    gsap.timeline({ scrollTrigger: { trigger: '#models', start: 'top top', end: '+=130%', pin: true, scrub: 0.5, anticipatePin: 1 } })
+      .fromTo('#modelsTitle', { scale: 11, rotation: -10 }, { scale: 1, rotation: 0, duration: 1, ease: 'power3.in' })
+      .fromTo('#modelsBody', { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' })
+      .to({}, { duration: 0.2 });
+
+    // Buttons lean toward the cursor.
+    if (matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.btn').forEach((b) => {
+        const x = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3.out' });
+        const y = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3.out' });
+        b.addEventListener('pointermove', (e) => {
+          const box = b.getBoundingClientRect();
+          x((e.clientX - box.left - box.width / 2) * 0.35);
+          y((e.clientY - box.top - box.height / 2) * 0.35);
+        });
+        b.addEventListener('pointerleave', () => { x(0); y(0); });
+      });
+    }
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    addEventListener('load', () => ScrollTrigger.refresh());
+    requestAnimationFrame(frame);
+  }
+</script>
+</body>
+</html>
