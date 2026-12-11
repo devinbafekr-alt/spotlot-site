@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Gym Guide</title>
+<meta name="claude:search" content="A beginner's guide to the gym as a bold, animated one-page website. Visitors scroll through a 3D spinning dumbbell intro, an interactive muscle map, a 36-exercise library with step-by-step cards, flip cards for gym equipment, progressive overload, training splits, recovery, a workout log, FAQs and sources. Dark background with neon lime and orange accents, big condensed headlines and scroll-driven effects.">
+
+<meta name="description" content="Learn the basics. Train with confidence. Build healthy habits. A beginner's guide to the gym.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('fx');
+    setTimeout(() => { if (!window.__fx) document.documentElement.classList.remove('fx'); }, 8000);
+  }
+</script>
+<style>
+  :root {
+    --ink: #0A0A0B;
+    --ink-2: #141417;
+    --ink-3: #1E1E23;
+    --bone: #F2F0EA;
+    --muted: #A09E97;
+    --volt: #C8FF2E;
+    --orange: #FF5B1F;
+    --violet: #4B3BFF;
+    --line: rgba(242, 240, 234, .14);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  .fx html, html.fx { scroll-behavior: auto; }
+  body { background: var(--ink); color: var(--bone); font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  h1, h2, h3, .display { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .94; letter-spacing: .005em; }
+  .wrap { padding-inline: clamp(16px, 4vw, 56px); }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--volt); }
+  .w { display: inline-block; white-space: nowrap; }
+  .c { display: inline-block; will-change: transform; }
+  .muted { color: var(--muted); }
+  :focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
+
+  #bg { position: fixed; inset: 0; z-index: 0; background: var(--ink); }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--volt); transform-origin: left; transform: scaleX(0); z-index: 40; }
+
+
+  #cursor { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .fx #cursor { display: block; position: fixed; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 2px solid var(--volt); border-radius: 50%; z-index: 60; pointer-events: none; mix-blend-mode: difference; transition: width .25s, height .25s, margin .25s, background .25s; }
+    .fx #cursor.big { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--volt); }
+  }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: background .2s ease, color .2s ease; }
+  .btn-volt { background: var(--volt); color: var(--ink); }
+  .btn-volt:hover { background: #fff; }
+  .btn-ghost { border: 1.5px solid var(--line); color: var(--bone); }
+  .btn-ghost:hover { background: var(--bone); color: var(--ink); }
+
+  /* Nav + full-screen menu */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 4vw, 56px); transition: background .25s ease; }
+  .nav.solid { background: rgba(10, 10, 11, .86); backdrop-filter: blur(10px); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Anton', Impact, sans-serif; font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
+  .logo svg { width: 34px; height: 34px; }
+  .nav-right { display: flex; gap: 10px; align-items: center; }
+  .nav .btn { min-height: 44px; padding: 8px 20px; font-size: 15px; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 700; font-size: 15px; background: rgba(10,10,11,.4); }
+  .menu-btn i { display: block; width: 18px; height: 2px; background: currentColor; position: relative; transition: transform .3s; }
+  .menu-btn i::after { content: ''; position: absolute; left: 0; top: 6px; width: 18px; height: 2px; background: currentColor; transition: transform .3s, top .3s; }
+  .menu-open .menu-btn i { transform: translateY(3px) rotate(45deg); }
+  .menu-open .menu-btn i::after { top: 0; transform: rotate(-90deg); }
+  @media (max-width: 760px) { .nav .btn { display: none; } }
+
+  #menu { position: fixed; inset: 0; z-index: 45; background: var(--volt); color: var(--ink); clip-path: circle(0% at calc(100% - 60px) 36px); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); overflow-y: auto; visibility: hidden; }
+  .menu-open #menu { clip-path: circle(150% at calc(100% - 60px) 36px); visibility: visible; }
+  #menu ol { list-style: none; padding: 96px clamp(16px, 4vw, 56px) 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; counter-reset: m; }
+  #menu li { overflow: hidden; border-bottom: 2px solid rgba(10, 10, 11, .14); }
+  #menu a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: clamp(28px, 4.4vw, 64px); line-height: 1.1; padding: 6px 0; transform: translateY(110%); transition: transform .6s cubic-bezier(.2, .9, .2, 1) calc(var(--i) * 40ms + .2s), color .2s; }
+  #menu a::before { counter-increment: m; content: counter(m, decimal-leading-zero); font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; }
+  #menu a:hover { color: #fff; -webkit-text-stroke: 2px var(--ink); }
+  .menu-open #menu a { transform: none; }
+  @media (max-width: 760px) { #menu ol { grid-template-columns: 1fr; } #menu a { font-size: 34px; } }
+
+  /* Pinned opening */
+  .scene { position: relative; z-index: 2; }
+  .panel { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  .fx .scene { height: 100svh; overflow: hidden; }
+  .fx .panel { position: absolute; inset: 0; min-height: 0; }
+  .fx .word { visibility: hidden; }
+  .hero { justify-content: space-between; padding-top: 84px; padding-bottom: clamp(24px, 4vh, 44px); }
+  .hero-type { flex: 1; display: flex; flex-direction: column; justify-content: center; font-size: min(14vw, 19svh); line-height: .92; user-select: none; }
+  .line { display: block; overflow: hidden; padding-top: .05em; width: max-content; max-width: 100%; }
+  .line.volt { color: var(--volt); }
+  .hero-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .hero-foot p { max-width: 440px; font-size: clamp(17px, 1.5vw, 20px); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 0 4px rgba(200, 255, 46, .22); }
+  .word .eyebrow { color: var(--bone); }
+  .word h2 { font-size: 15vw; margin: 10px 0 16px; }
+  .word p { font-size: clamp(19px, 1.8vw, 26px); max-width: 540px; }
+  .word.right { align-items: flex-end; text-align: right; }
+
+  /* Marquees */
+  .bands { position: relative; z-index: 3; background: var(--ink); overflow: hidden; padding-block: clamp(36px, 6vw, 80px); }
+  .marquee { white-space: nowrap; padding: 12px 0; font-family: 'Anton', Impact, sans-serif; font-size: clamp(26px, 4.4vw, 64px); text-transform: uppercase; }
+  .marquee.a { background: var(--volt); color: var(--ink); transform: rotate(-3deg) scale(1.08); position: relative; z-index: 1; }
+  .marquee.b { background: var(--bone); color: var(--ink); transform: rotate(2.5deg) scale(1.08); margin-top: -8px; }
+  .marquee div { display: inline-block; animation: slide 26s linear infinite; }
+  .marquee.b div { animation-direction: reverse; }
+  .marquee span { padding-inline: 22px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Section shell */
+  .sec { position: relative; z-index: 3; background: var(--ink); overflow-x: clip; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; padding-block: clamp(70px, 9vw, 130px) 30px; }
+  .sec-head h2 { font-size: clamp(56px, 9vw, 150px); }
+  .sec-head h2 .num { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .18em; color: var(--volt); margin-bottom: 14px; }
+  .sec-head p { color: var(--muted); max-width: 420px; }
+  .pad-b { padding-bottom: clamp(60px, 8vw, 110px); }
+  h3.h { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 14px; }
+  .grid { display: grid; gap: clamp(10px, 1.4vw, 20px); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 2vw, 30px); }
+  .card h3 { font-size: clamp(24px, 2.2vw, 34px); margin-bottom: 10px; }
+  .card p + p { margin-top: 10px; }
+  ul.dash { list-style: none; padding: 0; }
+  ul.dash li { position: relative; padding-left: 22px; margin-top: 8px; }
+  ul.dash li::before { content: ''; position: absolute; left: 0; top: .68em; width: 10px; height: 3px; background: var(--volt); }
+  .big-q { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.3; max-width: 900px; }
+  .big-q b { color: var(--volt); font-weight: 500; }
+  .note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--orange); padding: 6px 0 6px 14px; margin-top: 22px; max-width: 760px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 17px; }
+  table.t th { text-align: left; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--volt); padding: 10px 12px 10px 0; }
+  table.t td { padding: 14px 12px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  table.t td:first-child { font-weight: 700; }
+  .tw { overflow-x: auto; }
+  .split2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 70px); align-items: start; }
+
+  /* Getting started */
+  .flip { perspective: 900px; height: 200px; cursor: pointer; }
+  .flip-in { position: relative; height: 100%; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); transform-style: preserve-3d; }
+  .flip:hover .flip-in, .flip:focus-visible .flip-in, .flip.on .flip-in { transform: rotateY(180deg); }
+  .flip-f, .flip-b { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .flip-f { background: var(--ink-2); border: 1px solid var(--line); }
+  .flip-f b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 3vw, 44px); line-height: 1; }
+  .flip-f small { color: var(--muted); font-size: 13px; }
+  .flip-b { background: var(--volt); color: var(--ink); transform: rotateY(180deg); font-size: 19px; font-weight: 500; justify-content: center; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: stretch; }
+  .vs .mid { font-family: 'Anton', Impact, sans-serif; font-size: 56px; align-self: center; color: var(--orange); }
+
+  /* Muscle map */
+  .map { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: center; }
+  .bodies { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bodies figure { text-align: center; }
+  .bodies figcaption { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  svg.body { width: 100%; height: auto; overflow: hidden; }
+  svg.body .sil { fill: #18181C; stroke: #2A2A30; stroke-width: 1.5; }
+  svg.body .m { fill: #2E2E35; stroke: #0A0A0B; stroke-width: 1.5; transition: fill .25s, filter .25s; }
+  svg.body .m.s { fill: rgba(200, 255, 46, .38); }
+  svg.body .m.p { fill: var(--volt); }
+  svg.body .abl { stroke: #0A0A0B; stroke-width: 1.5; pointer-events: none; }
+  .map svg.body .m { cursor: pointer; }
+  .map svg.body .m:hover, .map svg.body .m.on { fill: var(--volt); filter: drop-shadow(0 0 10px rgba(200, 255, 46, .8)); }
+  .map svg.body text { fill: var(--bone); font: 700 16px 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .map svg.body text.on { fill: var(--volt); }
+  .map svg.body line { stroke: rgba(242, 240, 234, .35); stroke-width: 1; }
+  .m-info { min-height: 330px; }
+  .m-info .sci { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .m-info h3 { font-size: clamp(48px, 6vw, 92px); color: var(--volt); }
+  .m-info .does { font-size: 22px; margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  button.chip:hover { border-color: var(--volt); }
+  .chip.on { background: var(--volt); color: var(--ink); border-color: var(--volt); }
+
+  /* Library */
+  .lib-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 22px; position: sticky; top: 72px; z-index: 5; background: linear-gradient(var(--ink) 75%, transparent); padding-top: 10px; }
+  .lib-count { margin-left: auto; font-size: 14px; color: var(--muted); }
+  .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(10px, 1.4vw, 20px); perspective: 1400px; }
+  .ex { position: relative; display: flex; flex-direction: column; text-align: left; background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; overflow: hidden; transition: border-color .25s, background .25s; transform-style: preserve-3d; }
+  .ex:hover { border-color: var(--volt); background: var(--ink-3); }
+  .ex-fig { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; height: 170px; padding: 4px 30px 8px; }
+  .ex-fig svg { height: 100%; width: 100%; }
+  .ex-cat { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--volt); }
+  .ex h3 { font-size: 28px; margin: 6px 0 6px; }
+  .ex p { font-size: 14px; color: var(--muted); }
+  .ex-go { position: absolute; right: 14px; top: 14px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); border: 1px solid var(--line); transition: transform .3s, background .3s, color .3s; }
+  .ex:hover .ex-go { transform: rotate(-45deg); background: var(--volt); color: var(--ink); }
+  .ex.hide { display: none; }
+
+  /* Exercise modal */
+  #modal { position: fixed; inset: 0; z-index: 70; display: none; }
+  #modal.open { display: block; }
+  #modal .shade { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); }
+  #modal .sheet { position: absolute; inset: clamp(0px, 3vw, 40px); background: var(--ink-2); border: 1px solid var(--line); border-radius: clamp(0px, 1.4vw, 20px); overflow-y: auto; clip-path: circle(0% at var(--ox, 50%) var(--oy, 50%)); transition: clip-path .65s cubic-bezier(.7, 0, .2, 1); }
+  #modal.show .sheet { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); }
+  .sheet-in { display: grid; grid-template-columns: minmax(240px, .8fr) 1.6fr; gap: clamp(20px, 4vw, 60px); padding: clamp(22px, 4vw, 60px); }
+  .sheet-fig { position: sticky; top: 0; align-self: start; }
+  .sheet-fig .bodies { max-width: 380px; }
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sheet h2 { font-size: clamp(48px, 6.4vw, 104px); margin: 8px 0 20px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px; }
+  .facts div { background: var(--ink); border-radius: 12px; padding: 14px 16px; }
+  .facts small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .sheet h4 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 28px; margin: 26px 0 10px; }
+  .sheet ol { padding-left: 0; list-style: none; counter-reset: s; }
+  .sheet ol li { counter-increment: s; position: relative; padding: 12px 0 12px 54px; border-top: 1px solid var(--line); }
+  .sheet ol li::before { content: counter(s); position: absolute; left: 0; top: 10px; width: 36px; height: 36px; border-radius: 50%; background: var(--volt); color: var(--ink); font-weight: 700; display: grid; place-items: center; }
+  .sheet .bad li::before { background: var(--orange); }
+  .alt { background: var(--volt); color: var(--ink); border-radius: 12px; padding: 16px 18px; margin-top: 22px; font-weight: 500; }
+  .close { position: fixed; right: clamp(14px, 4vw, 56px); top: clamp(14px, 4vw, 54px); z-index: 2; width: 52px; height: 52px; border-radius: 50%; background: var(--bone); color: var(--ink); font-size: 26px; line-height: 1; transition: transform .3s; }
+  .close:hover { transform: rotate(90deg); }
+
+  /* Equipment */
+  .eq-track { display: flex; gap: clamp(12px, 1.4vw, 20px); padding-inline: clamp(16px, 4vw, 56px); padding-bottom: 30px; width: max-content; }
+  .eq { width: clamp(280px, 30vw, 400px); height: clamp(440px, 62svh, 560px); perspective: 1200px; flex: none; cursor: pointer; }
+  .eq .flip-in { transition-duration: .8s; }
+  .eq.on .flip-in { transform: rotateY(180deg); }
+  .eq:hover .flip-in { transform: none; }
+  .eq.on:hover .flip-in { transform: rotateY(180deg); }
+  .eq .flip-f, .eq .flip-b { padding: 24px; justify-content: flex-start; gap: 10px; }
+  .eq .flip-f b { font-size: clamp(36px, 3.4vw, 52px); }
+  .eq .icon { width: 100%; height: 34%; display: grid; place-items: center; background: var(--ink); border-radius: 10px; margin-bottom: 8px; }
+  .eq .icon svg { width: 62%; height: 80%; stroke: var(--volt); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .eq dl { font-size: 15px; }
+  .eq dt { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  .eq .flip-b dt { color: rgba(10, 10, 11, .6); }
+  .eq .flip-b { font-size: 15px; font-weight: 400; }
+  .eq .flip-b h3 { font-size: 30px; }
+  .eq .turn { margin-top: auto; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .eq-scroll { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .eq-scroll .eq { scroll-snap-align: center; }
+  @media (min-width: 761px) {
+    .fx #equipment .eq-scroll { overflow: visible; }
+    .fx #equipment.pinwrap { height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    .fx #equipment .sec-head { padding-block: 76px 14px; }
+    .fx #equipment .sec-head h2 { font-size: clamp(48px, 7vw, 110px); }
+    .fx #equipment .eq { height: min(560px, calc(100svh - 300px)); min-height: 380px; }
+    .fx #equipment .eq .flip-f, .fx #equipment .eq .flip-b { padding: 18px; gap: 6px; }
+  }
+
+  /* Crash panels */
+  .crash { position: relative; z-index: 3; text-align: center; overflow: hidden; padding: clamp(60px, 9vw, 120px) 16px; }
+  .fx .crash { height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .crash h2 { font-size: clamp(60px, 13vw, 230px); }
+  .crash p { max-width: 620px; margin: 16px auto 0; font-size: clamp(18px, 1.6vw, 22px); }
+  .crash.volt { background: var(--volt); color: var(--ink); }
+  .crash.orange { background: var(--orange); color: var(--ink); }
+
+  /* Overload */
+  #overload { background: var(--volt); color: var(--ink); }
+  #overload .sec-head h2 .num, #overload .eyebrow { color: var(--ink); }
+  #overload .sec-head p { color: rgba(10, 10, 11, .7); }
+  #overload .card { background: rgba(10, 10, 11, .06); border-color: rgba(10, 10, 11, .18); }
+  #overload ul.dash li::before { background: var(--ink); }
+  .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.4vw, 18px); align-items: end; height: clamp(320px, 46vw, 520px); }
+  .step { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .step .bar { background: var(--ink); color: var(--bone); border-radius: 12px 12px 0 0; padding: 14px; display: flex; flex-direction: column; justify-content: flex-start; transform-origin: bottom; }
+  .step .bar b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(24px, 3vw, 46px); text-transform: uppercase; color: var(--volt); line-height: 1; }
+  .step .bar span { font-size: clamp(13px, 1.1vw, 16px); margin-top: 8px; }
+  .ways { counter-reset: w; }
+  .ways .card { position: relative; padding-top: 70px; }
+  .ways .card::before { counter-increment: w; content: counter(w); position: absolute; left: 24px; top: 14px; font-family: 'Anton', Impact, sans-serif; font-size: 56px; line-height: 1; }
+
+  /* Routines */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tabs button { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: clamp(20px, 2vw, 30px); padding: 10px 22px; border-radius: 999px; border: 1.5px solid var(--line); }
+  .tabs button[aria-selected="true"] { background: var(--volt); color: var(--ink); border-color: var(--volt); }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 18px 0 6px; }
+  .week div { border-radius: 10px; background: var(--ink); border: 1px solid var(--line); padding: 10px 6px; text-align: center; font-size: 13px; min-height: 78px; display: flex; flex-direction: column; gap: 6px; }
+  .week div small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .week div.tr { background: var(--volt); color: var(--ink); border-color: var(--volt); font-weight: 700; }
+  .week div.tr small { color: rgba(10, 10, 11, .6); }
+  .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .pc h4 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--volt); }
+  .pc .con h4 { color: var(--orange); }
+
+  /* Warm-ups, recovery */
+  .wcard { position: relative; overflow: hidden; }
+  .wcard .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--volt); color: var(--ink); margin-bottom: 14px; }
+  .wcard:nth-child(2) .tag { background: var(--orange); }
+  .wcard:nth-child(3) .tag { background: var(--bone); }
+  .ghost-word { position: absolute; right: -10px; bottom: -24px; font-family: 'Anton', Impact, sans-serif; font-size: 120px; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(242, 240, 234, .08); pointer-events: none; text-transform: uppercase; }
+  .fuel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .fuel div { border-radius: 14px; padding: 20px 16px; background: var(--ink-2); border: 1px solid var(--line); }
+  .fuel b { display: block; font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 28px; color: var(--volt); margin-bottom: 6px; }
+  .signs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .signs span { background: var(--orange); color: var(--ink); font-weight: 700; padding: 10px 18px; border-radius: 999px; }
+
+  /* Tracker */
+  .log-form { display: grid; grid-template-columns: 2fr .6fr .6fr 2fr auto; gap: 8px; margin-top: 18px; }
+  .log-form input { width: 100%; min-height: 50px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); color: var(--bone); font: inherit; font-size: 16px; }
+  .log-form input:focus { outline: 2px solid var(--volt); border-color: transparent; }
+  .log-del { font-size: 13px; color: var(--muted); text-decoration: underline; }
+  .ex-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); background: var(--bone); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; }
+
+  /* FAQ */
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 20px; padding: 22px 0; font-size: clamp(20px, 2vw, 28px); font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; color: var(--volt); font-size: 20px; min-width: 34px; }
+  .faq summary i { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); position: relative; transition: transform .35s, background .3s; }
+  .faq summary i::before, .faq summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: currentColor; }
+  .faq summary i::after { transform: rotate(90deg); }
+  .faq details[open] summary i { transform: rotate(135deg); background: var(--volt); color: var(--ink); border-color: var(--volt); }
+  .faq details p { padding: 0 0 24px 54px; max-width: 820px; color: #D6D3CB; }
+
+  /* Sources + footer */
+  .src { list-style: none; padding: 0; counter-reset: r; }
+  .src li { counter-increment: r; display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .src li::before { content: counter(r, decimal-leading-zero); font-family: 'Anton', Impact, sans-serif; font-size: 32px; color: var(--volt); line-height: 1; }
+  .src a { font-weight: 700; text-decoration-color: var(--volt); text-underline-offset: 4px; }
+  .src small { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  footer { position: relative; z-index: 3; overflow: hidden; background: var(--ink); padding-block: 40px; border-top: 1px solid var(--line); }
+  .foot-big { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: clamp(60px, 15vw, 260px); line-height: .85; color: transparent; -webkit-text-stroke: 2px rgba(242, 240, 234, .3); white-space: nowrap; }
+  .disc { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 14px; margin-top: 24px; }
+  .disc p { max-width: 640px; }
+
+  @media (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, 1fr); } .fuel { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 761px) { br.phone { display: none; } }
+  @media (max-width: 760px) {
+    br.big { display: none; }
+    body { font-size: 17px; }
+    .hero { padding-bottom: 40px; }
+    .hero-type { flex: none; font-size: 19vw; margin-top: 12px; }
+    .hero-foot { margin-top: auto; }
+    .word, .word.right { justify-content: flex-start; padding-top: 14svh; align-items: flex-start; text-align: left; }
+    .word h2 { font-size: 21vw; }
+    .g2, .g3, .split2, .map, .vs, .pc { grid-template-columns: 1fr; }
+    .vs .mid { justify-self: center; }
+    .flip { height: 170px; }
+    .lib-bar { top: 64px; }
+    .lib { grid-template-columns: 1fr 1fr; }
+    .ex { padding: 12px; }
+    .ex-fig { height: 120px; padding: 0 6px 6px; }
+    .ex h3 { font-size: 22px; }
+    .ex-go { display: none; }
+    .sheet-in { grid-template-columns: 1fr; }
+    .sheet-fig { position: static; }
+    .facts { grid-template-columns: 1fr; }
+    .eq { width: 82vw; }
+    .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+    .week div { font-size: 11px; padding: 8px 2px; min-height: 70px; }
+    .log-form { grid-template-columns: 1fr 1fr; }
+    .log-form input:first-child, .log-form input:nth-child(4) { grid-column: 1 / -1; }
+    .faq details p { padding-left: 0; }
+    .stairs { height: 380px; }
+  }
+  @media (max-width: 420px) { .lib { grid-template-columns: 1fr; } .g4 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee div { animation: none; }
+    .flip-in, #menu, #menu a, #modal .sheet { transition: none; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div id="bg"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="#top" aria-label="The Gym Guide home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="7" height="16" rx="2" fill="#C8FF2E"/><rect x="30" y="12" width="7" height="16" rx="2" fill="#C8FF2E"/><rect x="10" y="17.5" width="20" height="5" rx="1.5" fill="#F2F0EA"/></svg>
+    Gym Guide
+  </a>
+  <div class="nav-right">
+    <a class="btn btn-volt" href="#library">Exercise library</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button>
+  </div>
+</nav>
+
+<div id="menu" aria-label="Site map">
+  <ol>
+    <li><a style="--i:0" href="#top">Home</a></li>
+    <li><a style="--i:1" href="#start">Getting Started</a></li>
+    <li><a style="--i:2" href="#muscles">Muscle Groups</a></li>
+    <li><a style="--i:3" href="#library">Exercise Library</a></li>
+    <li><a style="--i:4" href="#equipment">Gym Equipment</a></li>
+    <li><a style="--i:5" href="#form">Proper Form &amp; Safety</a></li>
+    <li><a style="--i:6" href="#overload">Progressive Overload</a></li>
+    <li><a style="--i:7" href="#routines">Workout Routines</a></li>
+    <li><a style="--i:8" href="#warmup">Warm-ups &amp; Mobility</a></li>
+    <li><a style="--i:9" href="#recovery">Recovery &amp; Nutrition</a></li>
+    <li><a style="--i:10" href="#track">Track Your Progress</a></li>
+    <li><a style="--i:11" href="#faq">FAQs</a></li>
+    <li><a style="--i:12" href="#sources">Sources</a></li>
+  </ol>
+</div>
+
+<main id="top">
+  <section class="scene" id="scene">
+    <div class="panel hero wrap" id="hero">
+      <h1 class="hero-type" aria-label="The Gym Guide for beginners">
+        <span class="line" data-split>The gym</span>
+        <span class="line volt" data-split>Guide</span>
+        <span class="line" data-split>for<br class="phone"> beginners</span>
+      </h1>
+      <div class="hero-foot">
+        <div>
+          <div class="pill"><span class="dot"></span>Learn · Train · Build</div>
+          <p>Learn the basics. Train with confidence. Build healthy habits. Everything a beginner needs before their first session.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-volt" href="#start">Start here</a>
+          <a class="btn btn-ghost" href="#library">36 exercises</a>
+        </div>
+      </div>
+    </div>
+    <article class="panel word wrap">
+      <div class="eyebrow">The Gym Guide / 01</div>
+      <h2 data-split>Learn</h2>
+      <p>Learn the basics: the words, the muscles, the equipment and the form.</p>
+    </article>
+    <article class="panel word wrap right">
+      <div class="eyebrow">The Gym Guide / 02</div>
+      <h2 data-split>Train</h2>
+      <p>Train with confidence, with control and a plan that fits you.</p>
+    </article>
+    <article class="panel word wrap">
+      <div class="eyebrow">The Gym Guide / 03</div>
+      <h2 data-split>Build</h2>
+      <p>Build healthy habits: recovery, sleep, food and showing up.</p>
+    </article>
+  </section>
+
+  <div class="bands" aria-hidden="true">
+    <div class="marquee a"><div>
+      <span>Form first</span><span>●</span><span>Control the weight</span><span>●</span><span>Rest &amp; recover</span><span>●</span><span>Consistency wins</span><span>●</span><span>Breathe</span><span>●</span>
+      <span>Form first</span><span>●</span><span>Control the weight</span><span>●</span><span>Rest &amp; recover</span><span>●</span><span>Consistency wins</span><span>●</span><span>Breathe</span><span>●</span>
+    </div></div>
+    <div class="marquee b"><div>
+      <span>Chest</span><span>●</span><span>Back</span><span>●</span><span>Shoulders</span><span>●</span><span>Arms</span><span>●</span><span>Legs</span><span>●</span><span>Core</span><span>●</span><span>Chest</span><span>●</span><span>Back</span><span>●</span>
+      <span>Chest</span><span>●</span><span>Back</span><span>●</span><span>Shoulders</span><span>●</span><span>Arms</span><span>●</span><span>Legs</span><span>●</span><span>Core</span><span>●</span><span>Chest</span><span>●</span><span>Back</span><span>●</span>
+    </div></div>
+  </div>
+
+  <!-- 1. Getting started -->
+  <section class="sec wrap pad-b" id="start">
+    <div class="sec-head">
+      <h2><span class="num">01 / Gym fundamentals</span><span data-split>Getting started</span></h2>
+      <p>Read this first. No experience needed. Everyone in the gym was a beginner once.</p>
+    </div>
+    <p class="big-q rise"><b>Strength training</b> means making your muscles work against resistance (your bodyweight, dumbbells, machines or bands) so they adapt and get stronger over time.</p>
+
+    <div class="grid g3 rise-g" style="margin-top:40px">
+      <div class="card"><h3>Why people train</h3><ul class="dash"><li>To get stronger and move better</li><li>To feel more confident</li><li>To support a sport</li><li>To boost mood and energy</li><li>To build a healthy routine</li></ul></div>
+      <div class="card"><h3>The benefits</h3><ul class="dash"><li>Stronger muscles and bones</li><li>A healthier heart and lungs</li><li>Better sleep</li><li>Better mood and focus</li><li>More energy day to day</li></ul></div>
+      <div class="card"><h3>What to expect</h3><ul class="dash"><li>It can feel busy and noisy at first</li><li>Some equipment will look confusing</li><li>Most people are focused on themselves</li><li>Staff and trainers are there to help</li><li>Your first sessions are for learning</li></ul></div>
+    </div>
+
+    <div class="split2" style="margin-top:70px">
+      <div class="rise">
+        <h3 class="h">Set realistic goals</h3>
+        <p>Make goals small, specific and about things you control. For example:</p>
+        <ul class="dash"><li>“Learn five exercises with good form this month.”</li><li>“Train twice a week for the next six weeks.”</li><li>“Warm up before every session.”</li></ul>
+      </div>
+      <div class="rise">
+        <h3 class="h">Consistency beats perfect</h3>
+        <p>A simple plan you follow for months will do more than a perfect plan you quit after two weeks. Missed a session? Just do the next one. Progress comes from showing up again and again.</p>
+      </div>
+    </div>
+
+    <h3 class="h" style="margin-top:70px">Strength vs. cardio</h3>
+    <div class="vs rise-g">
+      <div class="card"><h3>Strength training</h3><p>Short efforts against resistance, with rest between sets.</p><ul class="dash"><li>Builds muscle strength</li><li>Supports bones and joints</li><li>Examples: chest press, squats, rows</li></ul></div>
+      <div class="mid">VS</div>
+      <div class="card"><h3>Cardio</h3><p>Continuous movement that raises your heart rate for longer.</p><ul class="dash"><li>Builds heart and lung fitness</li><li>Improves stamina</li><li>Examples: running, cycling, rowing</li></ul></div>
+    </div>
+    <p class="note">Both matter. Health guidelines for young people include daily activity that mixes the two. See the CDC source on the <a href="#sources">Sources</a> page.</p>
+
+    <h3 class="h" style="margin-top:70px">The words you'll hear</h3>
+    <p class="muted" style="margin-bottom:18px">Hover or tap a card to flip it.</p>
+    <div class="grid g4" id="terms"></div>
+
+    <h3 class="h" style="margin-top:70px">Gym etiquette</h3>
+    <div class="grid g4 rise-g">
+      <div class="card"><h3>Re-rack</h3><p>Put weights back where they belong when you're done.</p></div>
+      <div class="card"><h3>Wipe down</h3><p>Clean benches and handles after you use them.</p></div>
+      <div class="card"><h3>Share</h3><p>Let others “work in” on a machine between your sets.</p></div>
+      <div class="card"><h3>Give space</h3><p>Don't walk right in front of someone mid-set or stand too close.</p></div>
+    </div>
+  </section>
+
+  <!-- 2. Muscle groups -->
+  <section class="sec wrap pad-b" id="muscles">
+    <div class="sec-head">
+      <h2><span class="num">02 / Know your body</span><span data-split>Muscle groups</span></h2>
+      <p>Tap any muscle on the diagram to see what it does and the exercises that train it.</p>
+    </div>
+    <div class="map">
+      <div class="bodies" id="bigMap"></div>
+      <div class="m-info" id="mInfo" aria-live="polite"></div>
+    </div>
+    <p class="big-q rise" style="margin-top:60px">Training <b>every</b> muscle group, not just the ones you can see in the mirror, builds balanced strength, better posture and movement that feels good.</p>
+  </section>
+
+  <!-- 3. Library -->
+  <section class="sec wrap pad-b" id="library">
+    <div class="sec-head">
+      <h2><span class="num">03 / The big one</span><span data-split>Exercise library</span></h2>
+      <p>36 beginner-friendly exercises. Open any card for steps, form tips, common mistakes and an easier option. You don't need to do them all: pick a few that suit your experience and gym.</p>
+    </div>
+    <div class="lib-bar" id="libBar"></div>
+    <div class="lib" id="lib"></div>
+  </section>
+
+  <!-- 4. Equipment -->
+  <section class="sec" id="equipment">
+    <div class="wrap sec-head">
+      <h2><span class="num">04 / Know the kit</span><span data-split>Gym equipment</span></h2>
+      <p>Seven kinds of equipment you'll find in almost every gym. Click a card to flip it for set-up, safety and mistakes.</p>
+    </div>
+    <div class="eq-scroll"><div class="eq-track" id="eqTrack"></div></div>
+  </section>
+
+  <!-- 5. Form -->
+  <section class="sec wrap pad-b" id="form">
+    <div class="sec-head">
+      <h2><span class="num">05 / The most important page</span><span data-split>Proper form</span></h2>
+      <p>Technique always comes before adding weight.</p>
+    </div>
+    <p class="big-q rise"><b>Proper form</b> means doing an exercise with controlled movement, the right body position, and a range of motion that suits you.</p>
+    <div class="split2" style="margin-top:50px">
+      <div class="card rise">
+        <h3>Beginners should</h3>
+        <ul class="dash">
+          <li>Learn new movements with no added weight first when needed</li>
+          <li>Use a weight you can control for every rep</li>
+          <li>Never rush the reps</li>
+          <li>Stay in control the whole way up and down</li>
+          <li>Keep breathing; don't hold your breath</li>
+          <li>Never force a movement through pain</li>
+          <li>Ask a qualified trainer about unfamiliar exercises</li>
+        </ul>
+      </div>
+      <div class="card rise">
+        <h3>Common form mistakes</h3>
+        <ul class="dash">
+          <li>Using too much weight</li>
+          <li>Swinging the weight with momentum</li>
+          <li>Doing reps too fast</li>
+          <li>Using a range of motion that doesn't suit you</li>
+          <li>Ignoring discomfort or pain</li>
+          <li>Copying someone else's technique without understanding it</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Every exercise in the <a href="#library">library</a> has its own form tips and “what to watch out for”. The American Academy of Pediatrics stresses learning correct technique first, then increasing resistance gradually.</p>
+  </section>
+  <section class="crash volt" id="control">
+    <h2 class="crash-t">Control &gt; weight</h2>
+    <p class="crash-b">If you can't control it on the way down, it's too heavy. Lower the weight and own the movement.</p>
+  </section>
+
+  <!-- 10. Safety (part of Form & Safety) -->
+  <section class="sec wrap pad-b" id="safety">
+    <div class="sec-head">
+      <h2><span class="num">05b / Stay safe</span><span data-split>Gym safety</span></h2>
+      <p>Everything safety-related on this site, in one place.</p>
+    </div>
+    <div class="grid g2 rise-g" id="safeList"></div>
+    <h3 class="h" style="margin-top:70px">Common beginner mistakes</h3>
+    <div class="tw rise"><table class="t">
+      <thead><tr><th>Mistake</th><th>How to avoid it</th></tr></thead>
+      <tbody>
+        <tr><td>Lifting too heavy</td><td>Start with manageable resistance.</td></tr>
+        <tr><td>Skipping warm-ups</td><td>Prepare your body before training.</td></tr>
+        <tr><td>Poor technique</td><td>Learn the movement before adding resistance.</td></tr>
+        <tr><td>Training without recovery</td><td>Schedule suitable rest.</td></tr>
+        <tr><td>Copying advanced routines</td><td>Choose exercises that match your experience.</td></tr>
+        <tr><td>Comparing progress</td><td>Focus on your own development.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">For younger gym users: train with qualified supervision and age-appropriate programmes. Organisations like the AAP and AOSSM say strength training can be safe for young people when it's properly supervised and technique-focused.</p>
+  </section>
+  <section class="crash orange" id="pain">
+    <h2 class="crash-t">Pain means stop</h2>
+    <p class="crash-b">Muscles working hard is normal. Sharp, sudden or joint pain is not. Stop, and talk to a healthcare professional if it doesn't go away.</p>
+  </section>
+
+  <!-- 6. Progressive overload -->
+  <section class="sec wrap pad-b" id="overload">
+    <div class="sec-head">
+      <h2><span class="num">06 / How you get stronger</span><span data-split>Progressive overload</span></h2>
+      <p>Gradually making training a bit more challenging over time, so your body has a reason to adapt and get stronger.</p>
+    </div>
+    <div class="stairs" id="stairs">
+      <div class="step"><div class="bar" style="height:34%"><b>Week 1</b><span>Learn the chest press with manageable resistance.</span></div></div>
+      <div class="step"><div class="bar" style="height:52%"><b>Week 2</b><span>Improve control and consistency.</span></div></div>
+      <div class="step"><div class="bar" style="height:70%"><b>Week 3</b><span>Gradually improve repetitions.</span></div></div>
+      <div class="step"><div class="bar" style="height:90%"><b>Week 4</b><span>Maybe a small weight increase, if technique stays consistent.</span></div></div>
+    </div>
+    <p style="margin-top:18px;font-weight:500">Progress isn't always a straight line, and you don't need to add weight every workout.</p>
+
+    <h3 class="h" style="margin-top:60px">Five ways to progress</h3>
+    <div class="grid g3 ways rise-g">
+      <div class="card"><h3>More reps</h3><p>Do a few more repetitions while keeping proper technique.</p></div>
+      <div class="card"><h3>More resistance</h3><p>Increase the weight gradually, in small steps.</p></div>
+      <div class="card"><h3>Another set</h3><p>Add a set when it feels appropriate.</p></div>
+      <div class="card"><h3>Better control</h3><p>Improve how smooth and controlled each rep is.</p></div>
+      <div class="card"><h3>Harder variation</h3><p>Move to a more challenging version, like incline push-ups to floor push-ups.</p></div>
+      <div class="card"><h3>Why it matters</h3><ul class="dash"><li>Builds strength over time</li><li>Gives your body a reason to adapt</li><li>Makes progress easy to track</li><li>Keeps training from staying the same forever</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 7. Routines -->
+  <section class="sec wrap pad-b" id="routines">
+    <div class="sec-head">
+      <h2><span class="num">07 / Plan your week</span><span data-split>Workout routines</span></h2>
+      <p>A <b>training split</b> is how you divide your workouts across the week. Pick one to see how it works.</p>
+    </div>
+    <div class="tabs" role="tablist" id="splitTabs"></div>
+    <div class="card" id="splitPanel" role="tabpanel"></div>
+
+    <h3 class="h" style="margin-top:70px">Example: beginner full-body session</h3>
+    <div class="tw rise"><table class="t">
+      <thead><tr><th>Exercise</th><th>Main muscle group</th></tr></thead>
+      <tbody>
+        <tr><td>Goblet squat</td><td>Quadriceps and glutes</td></tr>
+        <tr><td>Machine chest press</td><td>Chest</td></tr>
+        <tr><td>Lat pulldown</td><td>Back</td></tr>
+        <tr><td>Seated leg curl</td><td>Hamstrings</td></tr>
+        <tr><td>Lateral raise</td><td>Shoulders</td></tr>
+        <tr><td>Dead bug</td><td>Core</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">This is an educational example, not a required routine. Get guidance from a qualified instructor on the right resistance, repetitions and how often to train. The AAP recommends technique-focused training with qualified instruction and recovery between sessions for young people.</p>
+  </section>
+
+  <!-- 8. Warm-ups -->
+  <section class="sec wrap pad-b" id="warmup">
+    <div class="sec-head">
+      <h2><span class="num">08 / Before &amp; after</span><span data-split>Warm-ups &amp; mobility</span></h2>
+      <p>Three different things that are easy to mix up.</p>
+    </div>
+    <div class="grid g3 rise-g">
+      <div class="card wcard"><span class="tag">Before training</span><h3>Dynamic stretching</h3><p>Controlled movements that take your joints through their range of motion.</p><ul class="dash"><li>Arm circles</li><li>Leg swings</li><li>Walking lunges</li><li>Bodyweight squats</li></ul><span class="ghost-word">Move</span></div>
+      <div class="card wcard"><span class="tag">Cool-down</span><h3>Static stretching</h3><p>Holding a stretch in one position, gently.</p><ul class="dash"><li>Hamstring stretch</li><li>Quadriceps stretch</li><li>Chest stretch</li><li>Calf stretch</li></ul><span class="ghost-word">Hold</span></div>
+      <div class="card wcard"><span class="tag">Any time</span><h3>Mobility</h3><p>Exercises that build control through a joint's range of motion.</p><ul class="dash"><li>Shoulder circles</li><li>Hip rotations</li><li>Ankle mobility movements</li></ul><span class="ghost-word">Flow</span></div>
+    </div>
+    <div class="grid g2 rise-g" style="margin-top:20px">
+      <div class="card"><h3>Why warm up?</h3><p>A warm-up raises your body temperature and gets your muscles and joints ready, so you don't jump straight into demanding exercise. Start easy and let movements gradually become more challenging, for example a light set before your working sets.</p></div>
+      <div class="card"><h3>Don't force it</h3><p>Stretching should never be forced or painful. Feel a gentle stretch, keep breathing, and stay within a range you can control. The AAP recommends a dynamic warm-up before training and stretching as part of a cool-down.</p></div>
+    </div>
+  </section>
+
+  <!-- 9. Recovery -->
+  <section class="sec wrap pad-b" id="recovery">
+    <div class="sec-head">
+      <h2><span class="num">09 / Where progress happens</span><span data-split>Recovery &amp; nutrition</span></h2>
+      <p>Training is the signal. Rest, sleep and food are when your body actually adapts.</p>
+    </div>
+    <div class="grid g3 rise-g">
+      <div class="card"><h3>Muscle recovery</h3><p>Training puts stress on your muscles. Afterwards, they need time to repair and adapt. Hitting the same muscles hard again before they've recovered can hold you back.</p><p>Soreness isn't a sign of a good workout, and a lack of it doesn't mean a bad one.</p></div>
+      <div class="card"><h3>Rest days</h3><p>Days without hard training. <b>Active recovery</b> means light movement like walking or easy cycling. <b>Complete rest</b> means taking the day off.</p><p>You don't need to train every day to make progress.</p></div>
+      <div class="card"><h3>Sleep</h3><p>Sleep supports recovery, learning and general health. Regular sleep and wake times matter as much as the hours.</p></div>
+    </div>
+    <h3 class="h" style="margin-top:60px">Fuel, not restriction</h3>
+    <div class="fuel rise-g">
+      <div><b>Protein</b>Supports muscle repair and growth.</div>
+      <div><b>Carbs</b>Give you energy for physical activity.</div>
+      <div><b>Fats</b>Support normal body functions.</div>
+      <div><b>Vitamins &amp; minerals</b>Support overall health.</div>
+      <div><b>Water</b>Keeps you hydrated.</div>
+    </div>
+    <p class="note">Focus on regular, balanced meals that give you enough fuel. This guide doesn't cover calorie counting or diets.</p>
+    <h3 class="h" style="margin-top:60px">Signs you need more recovery</h3>
+    <div class="signs rise-g"><span>Tired all the time</span><span>Performance going down</span><span>Soreness that won't go away</span><span>Hard to concentrate</span><span>Unusual discomfort</span></div>
+    <p class="note">Ongoing pain or worrying symptoms should be discussed with an appropriate healthcare professional.</p>
+  </section>
+
+  <!-- 11. Tracking -->
+  <section class="sec wrap pad-b" id="track">
+    <div class="sec-head">
+      <h2><span class="num">10 / See how far you've come</span><span data-split>Track progress</span></h2>
+      <p>Progress isn't only about the weight. Track technique, control, consistency and your own goals too.</p>
+    </div>
+    <div class="grid g4 rise-g">
+      <div class="card"><h3>Log it</h3><p>Exercises, sets and reps for each workout.</p></div>
+      <div class="card"><h3>Technique</h3><p>Note when a movement starts to feel smoother.</p></div>
+      <div class="card"><h3>Goals</h3><p>Check in on your personal goals each month.</p></div>
+      <div class="card"><h3>Consistency</h3><p>Count the sessions you showed up for.</p></div>
+    </div>
+    <h3 class="h" style="margin-top:60px">Try the workout log</h3>
+    <p class="muted">The first three rows are examples; the numbers are illustrative, not a prescription. Rows you add are saved in this browser only.</p>
+    <div class="tw" style="margin-top:16px"><table class="t">
+      <thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Notes</th><th></th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table></div>
+    <form class="log-form" id="logForm">
+      <input name="ex" placeholder="Exercise" required aria-label="Exercise" maxlength="60">
+      <input name="sets" placeholder="Sets" inputmode="numeric" aria-label="Sets" maxlength="3">
+      <input name="reps" placeholder="Reps" inputmode="numeric" aria-label="Reps" maxlength="3">
+      <input name="notes" placeholder="Notes (e.g. focused on control)" aria-label="Notes" maxlength="120">
+      <button class="btn btn-volt" type="submit">Add</button>
+    </form>
+  </section>
+
+  <!-- 12. FAQ -->
+  <section class="sec wrap pad-b faq" id="faq">
+    <div class="sec-head">
+      <h2><span class="num">11 / Quick answers</span><span data-split>FAQs</span></h2>
+      <p>The questions almost every beginner asks.</p>
+    </div>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- 13. Sources -->
+  <section class="sec wrap pad-b" id="sources">
+    <div class="sec-head">
+      <h2><span class="num">12 / Where this comes from</span><span data-split>Sources</span></h2>
+      <p>The information on this site is based on these organisations' guidance.</p>
+    </div>
+    <ol class="src">
+      <li><div><a href="https://publications.aap.org/pediatrics/article/145/6/e20201011/76942/Resistance-Training-for-Children-and-Adolescents" target="_blank" rel="noopener">Resistance Training for Children and Adolescents</a><small>Stricker, Faigenbaum &amp; McCambridge, American Academy of Pediatrics. <i>Pediatrics</i>, 145(6), 2020.</small></div></li>
+      <li><div><a href="https://www.sportsmed.org/" target="_blank" rel="noopener">Youth Strength Training</a><small>American Orthopaedic Society for Sports Medicine (AOSSM), STOP Sports Injuries programme.</small></div></li>
+      <li><div><a href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842" target="_blank" rel="noopener">Weight training: Do's and don'ts of proper technique</a><small>Mayo Clinic.</small></div></li>
+      <li><div><a href="https://kidshealth.org/en/teens/strength-training.html" target="_blank" rel="noopener">Strength Training (for Teens)</a><small>Nemours KidsHealth.</small></div></li>
+      <li><div><a href="https://www.cdc.gov/physical-activity-basics/guidelines/children.html" target="_blank" rel="noopener">Child Activity: An Overview</a><small>Centers for Disease Control and Prevention (CDC), Physical Activity Basics.</small></div></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-big" aria-hidden="true">Gym Guide</div>
+  <div class="disc">
+    <p>The Gym Guide is an educational project for beginners. It is not medical advice and no training is completely risk-free. Talk to a qualified trainer or healthcare professional before starting something new, especially if you're under 18 or have a health condition.</p>
+    <p>Learn the basics · Train with confidence · Build healthy habits</p>
+  </div>
+</footer>
+
+<div id="modal" aria-hidden="true">
+  <div class="shade" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="close" data-close aria-label="Close">×</button>
+    <div class="sheet-in" id="sheet"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ---------- Content ---------- */
+const MUSCLES = {
+  chest: { name: 'Chest', sci: 'Pectorals', does: 'Helps with pushing movements.', cat: 'chest' },
+  back: { name: 'Back', sci: 'Latissimus dorsi and trapezius', does: 'Helps with pulling movements and upper-body stability.', cat: 'back' },
+  shoulders: { name: 'Shoulders', sci: 'Deltoids', does: 'Helps raise and rotate the arms.', cat: 'shoulders' },
+  biceps: { name: 'Biceps', sci: 'Biceps brachii', does: 'Helps bend the elbow.', cat: 'biceps' },
+  triceps: { name: 'Triceps', sci: 'Triceps brachii', does: 'Helps straighten the elbow.', cat: 'triceps' },
+  quads: { name: 'Quadriceps', sci: 'Front of the thigh', does: 'Helps straighten the knee.', cat: 'legs' },
+  hamstrings: { name: 'Hamstrings', sci: 'Back of the thigh', does: 'Helps bend the knee and extend the hip.', cat: 'legs' },
+  glutes: { name: 'Glutes', sci: 'Gluteus maximus, medius and minimus', does: 'Help extend and stabilise the hips.', cat: 'legs' },
+  calves: { name: 'Calves', sci: 'Gastrocnemius and soleus', does: 'Help with ankle movement and pushing off the ground.', cat: 'legs' },
+  core: { name: 'Core', sci: 'Abdominals, obliques and lower back', does: 'Helps stabilise the trunk and transfer force.', cat: 'core' },
+};
+const CATS = { chest: 'Chest', back: 'Back', shoulders: 'Shoulders', biceps: 'Biceps', triceps: 'Triceps', legs: 'Legs', core: 'Core' };
+
+const EX = [
+  // Chest
+  { c: 'chest', n: 'Machine chest press', eq: 'Chest press machine', p: ['chest'], s: ['triceps', 'shoulders'],
+    st: ['Adjust the seat so the handles line up with the middle of your chest.', 'Sit with your back flat against the pad and feet planted.', 'Press the handles forward until your arms are nearly straight.', 'Return slowly until you feel a gentle stretch across your chest.'],
+    tip: ['Keep your shoulder blades gently pulled back and down.', 'Breathe out as you press, in as you return.'],
+    bad: ['Seat set too high or too low.', 'Letting the weight stack slam between reps.'], alt: 'Push-ups against a wall or bench.' },
+  { c: 'chest', n: 'Dumbbell bench press', eq: 'Dumbbells and a flat bench', p: ['chest'], s: ['triceps', 'shoulders'],
+    st: ['Sit on the end of the bench with the dumbbells on your thighs, then lie back carefully, bringing them to chest level.', 'Press the dumbbells up over your chest.', 'Lower them slowly to the sides of your chest, elbows at roughly 45° from your body.', 'Press back up and repeat.'],
+    tip: ['Keep your feet flat and your back on the bench.', 'Lower under control: the way down counts too.'],
+    bad: ['Flaring the elbows straight out to the sides.', 'Dropping the dumbbells carelessly at the end.'], alt: 'Machine chest press.' },
+  { c: 'chest', n: 'Incline dumbbell press', eq: 'Dumbbells and an adjustable bench', p: ['chest'], s: ['shoulders', 'triceps'],
+    st: ['Set the bench to a low incline, around 30°.', 'Sit back with the dumbbells at the top of your chest.', 'Press up and slightly in until your arms are nearly straight.', 'Lower slowly back to the top of your chest.'],
+    tip: ['A low incline is enough to target the upper chest.', 'Keep your wrists stacked over your elbows.'],
+    bad: ['Setting the bench so steep it becomes a shoulder press.', 'Arching your back off the bench.'], alt: 'Incline machine press.' },
+  { c: 'chest', n: 'Cable chest fly', eq: 'Cable machine', p: ['chest'], s: ['shoulders'],
+    st: ['Set both pulleys at about shoulder height and hold a handle in each hand.', 'Step forward into a split stance with a soft bend in your elbows.', 'Bring the handles together in front of your chest in a wide hugging motion.', 'Open your arms back out slowly.'],
+    tip: ['Keep the same elbow bend for the whole rep.', 'Think about squeezing your chest, not your hands.'],
+    bad: ['Bending and straightening the elbows, turning it into a press.', 'Going so heavy you lose your balance.'], alt: 'Pec deck machine.' },
+  { c: 'chest', n: 'Push-ups', eq: 'Bodyweight', p: ['chest'], s: ['triceps', 'shoulders', 'core'],
+    st: ['Place your hands slightly wider than your shoulders.', 'Make a straight line from your head to your heels.', 'Lower your chest towards the floor, elbows at about 45°.', 'Push back up to the start.'],
+    tip: ['Squeeze your glutes and brace your core to stay straight.', 'Go only as low as you can control.'],
+    bad: ['Hips sagging towards the floor.', 'Doing tiny half reps.'], alt: 'Incline push-ups with hands on a bench, or push-ups from your knees.' },
+  // Back
+  { c: 'back', n: 'Lat pulldown', eq: 'Lat pulldown machine', p: ['back'], s: ['biceps'],
+    st: ['Adjust the thigh pad so your legs are secure.', 'Grip the bar slightly wider than your shoulders.', 'Pull the bar down to your upper chest, leading with your elbows.', 'Let the bar rise slowly until your arms are straight.'],
+    tip: ['Keep your chest tall with a slight lean back.', 'Think “elbows to back pockets”.'],
+    bad: ['Pulling the bar behind your neck.', 'Swinging your body back to move the weight.'], alt: 'Resistance band pulldown.' },
+  { c: 'back', n: 'Seated cable row', eq: 'Cable row machine', p: ['back'], s: ['biceps'],
+    st: ['Sit with your feet on the platform and knees slightly bent.', 'Hold the handle with your arms straight and back tall.', 'Pull the handle towards your stomach, squeezing your shoulder blades together.', 'Return slowly until your arms are straight.'],
+    tip: ['Keep your torso mostly still.', 'Lead with the elbows, not the hands.'],
+    bad: ['Rocking back and forth to move the weight.', 'Rounding your back as you reach forward.'], alt: 'Chest-supported row.' },
+  { c: 'back', n: 'Chest-supported row', eq: 'Dumbbells and an incline bench, or a row machine', p: ['back'], s: ['biceps', 'shoulders'],
+    st: ['Lie face-down on an incline bench with your chest on the pad.', 'Let the dumbbells hang straight down.', 'Row your elbows back towards your hips.', 'Lower the dumbbells slowly.'],
+    tip: ['Keep your chest on the pad the whole time.', 'Pause for a moment at the top.'],
+    bad: ['Lifting your chest off the pad to heave the weight.', 'Shrugging your shoulders up to your ears.'], alt: 'Row machine.' },
+  { c: 'back', n: 'Assisted pull-ups', eq: 'Assisted pull-up machine', p: ['back'], s: ['biceps', 'core'],
+    st: ['Choose your assistance. On most machines, more weight means more help.', 'Kneel or stand on the platform and grip the handles.', 'Pull yourself up until your chin is near the bar.', 'Lower slowly until your arms are fully straight.'],
+    tip: ['Using lots of assistance while learning is completely fine.', 'Keep your body still: no swinging.'],
+    bad: ['Kicking or swinging to get up.', 'Only doing the top half of the movement.'], alt: 'Lat pulldown.' },
+  { c: 'back', n: 'Straight-arm cable pulldown', eq: 'Cable machine with a bar or rope', p: ['back'], s: ['core', 'triceps'],
+    st: ['Set the pulley high and step back a little.', 'Hinge slightly at the hips with your arms straight out in front.', 'Sweep the bar down towards your thighs, keeping arms nearly straight.', 'Let it rise back slowly.'],
+    tip: ['Think about pulling with your armpits.', 'Keep a soft, fixed bend in the elbows.'],
+    bad: ['Bending your elbows so it becomes a pushdown.', 'Using your body to swing the weight.'], alt: 'Band straight-arm pulldown.' },
+  // Shoulders
+  { c: 'shoulders', n: 'Dumbbell shoulder press', eq: 'Dumbbells and a bench with back support', p: ['shoulders'], s: ['triceps'],
+    st: ['Sit tall with your back supported and dumbbells at shoulder height.', 'Press the dumbbells up until your arms are nearly straight overhead.', 'Lower them slowly back to shoulder height.'],
+    tip: ['Brace your core so your lower back doesn\'t arch.', 'Keep your wrists over your elbows.'],
+    bad: ['Arching the lower back a lot.', 'Bouncing the weights off the shoulders.'], alt: 'Machine shoulder press.' },
+  { c: 'shoulders', n: 'Lateral raises', eq: 'Dumbbells', p: ['shoulders'], s: [],
+    st: ['Stand with dumbbells at your sides and a soft bend in your elbows.', 'Raise your arms out to the sides to about shoulder height.', 'Pause, then lower slowly.'],
+    tip: ['Use light weights: this muscle is small.', 'Lead with your elbows.'],
+    bad: ['Swinging the weights up.', 'Shrugging your shoulders to your ears.'], alt: 'Cable lateral raises.' },
+  { c: 'shoulders', n: 'Reverse pec deck', eq: 'Pec deck machine', p: ['shoulders'], s: ['back'],
+    st: ['Sit facing the pad with the handles at shoulder height.', 'Grip the handles with arms straight out in front.', 'Open your arms out and back in a wide arc.', 'Return slowly.'],
+    tip: ['Keep your chest against the pad.', 'Squeeze the backs of your shoulders.'],
+    bad: ['Using too much weight and jerking it.', 'Letting your shoulders roll forward.'], alt: 'Resistance band pull-aparts.' },
+  { c: 'shoulders', n: 'Cable lateral raises', eq: 'Cable machine', p: ['shoulders'], s: [],
+    st: ['Set the pulley at its lowest point and stand side-on to the machine.', 'Hold the handle with the hand furthest from the machine.', 'Raise your arm out to the side to shoulder height.', 'Lower slowly.'],
+    tip: ['The cable keeps tension on the muscle the whole way.', 'Hold the machine with your free hand for balance.'],
+    bad: ['Leaning far away to make it easier.', 'Twisting your body.'], alt: 'Dumbbell lateral raises.' },
+  { c: 'shoulders', n: 'Machine shoulder press', eq: 'Shoulder press machine', p: ['shoulders'], s: ['triceps'],
+    st: ['Adjust the seat so the handles start at shoulder height.', 'Sit with your back against the pad.', 'Press the handles up until your arms are nearly straight.', 'Lower slowly back to the start.'],
+    tip: ['A great way to learn pressing with a guided path.', 'Keep your feet flat and core braced.'],
+    bad: ['Seat too low, starting with elbows far below the handles.', 'Locking out hard at the top.'], alt: 'Light seated dumbbell press.' },
+  // Biceps
+  { c: 'biceps', n: 'Dumbbell curls', eq: 'Dumbbells', p: ['biceps'], s: [],
+    st: ['Stand with dumbbells at your sides, palms facing forward.', 'Curl the weights up by bending your elbows.', 'Squeeze at the top, then lower slowly.'],
+    tip: ['Keep your upper arms still by your sides.', 'Lower slower than you lift.'],
+    bad: ['Swinging your body to lift the weight.', 'Letting your elbows drift forward.'], alt: 'Cable curls.' },
+  { c: 'biceps', n: 'Hammer curls', eq: 'Dumbbells', p: ['biceps'], s: [],
+    st: ['Hold dumbbells at your sides with palms facing each other.', 'Curl up while keeping that palms-in grip.', 'Lower slowly.'],
+    tip: ['This grip also works the forearms.', 'Keep your wrists straight.'],
+    bad: ['Swinging the dumbbells.', 'Rushing the way down.'], alt: 'Rope cable hammer curls.' },
+  { c: 'biceps', n: 'Preacher curls', eq: 'Preacher bench with an EZ bar or dumbbell, or a machine', p: ['biceps'], s: [],
+    st: ['Adjust the seat so your armpits rest at the top of the pad.', 'Hold the weight with arms resting on the pad.', 'Curl up, then lower until your arms are nearly straight.'],
+    tip: ['The pad stops you from cheating, so use lighter weight.', 'Control the bottom of every rep.'],
+    bad: ['Letting the weight drop quickly at the bottom, which strains the elbow.', 'Lifting your arms off the pad.'], alt: 'Machine preacher curl.' },
+  { c: 'biceps', n: 'Incline dumbbell curls', eq: 'Dumbbells and an adjustable bench', p: ['biceps'], s: [],
+    st: ['Set the bench to about 45–60° and sit back.', 'Let your arms hang straight down, palms forward.', 'Curl the weights up without moving your upper arms.', 'Lower slowly.'],
+    tip: ['Go lighter than your normal curls.', 'Keep your head and back on the bench.'],
+    bad: ['Shoulders rolling forward off the bench.', 'Swinging the weights.'], alt: 'Standard dumbbell curls.' },
+  { c: 'biceps', n: 'Cable curls', eq: 'Cable machine with a straight bar', p: ['biceps'], s: [],
+    st: ['Set the pulley low and hold the bar with palms up.', 'Stand tall with elbows by your sides.', 'Curl the bar up towards your chest.', 'Lower slowly.'],
+    tip: ['Cables give steady tension all the way.', 'Step back slightly so the cable doesn\'t touch you.'],
+    bad: ['Leaning back to lift.', 'Elbows moving forward.'], alt: 'Resistance band curls.' },
+  // Triceps
+  { c: 'triceps', n: 'Rope pushdowns', eq: 'Cable machine with a rope', p: ['triceps'], s: [],
+    st: ['Set the pulley high and grab the rope.', 'Pin your elbows at your sides.', 'Push down until your arms are straight, spreading the rope ends apart.', 'Let it rise slowly until your forearms are about level.'],
+    tip: ['Only your forearms should move.', 'Stand tall with a slight forward lean.'],
+    bad: ['Elbows flaring out or moving.', 'Leaning your bodyweight over the rope.'], alt: 'Straight-bar or band pushdowns.' },
+  { c: 'triceps', n: 'Overhead cable extensions', eq: 'Cable machine with a rope', p: ['triceps'], s: [],
+    st: ['Set the pulley low or mid height and hold the rope behind your head.', 'Face away from the machine in a split stance.', 'Straighten your arms overhead.', 'Lower slowly behind your head.'],
+    tip: ['Keep your elbows pointing forward.', 'Brace your core so your back doesn\'t arch.'],
+    bad: ['Elbows flaring wide.', 'Arching the lower back.'], alt: 'Seated single dumbbell overhead extension.' },
+  { c: 'triceps', n: 'Triceps extensions', eq: 'Dumbbells and a flat bench', p: ['triceps'], s: [],
+    st: ['Lie on a bench holding dumbbells over your chest, palms facing in.', 'Bend only your elbows to lower the weights beside your head.', 'Straighten your arms to lift them back up.'],
+    tip: ['Use light dumbbells: this is all elbow.', 'Keep your upper arms pointing up.'],
+    bad: ['Going too heavy.', 'Letting the upper arms swing back and forth.'], alt: 'Rope pushdowns.' },
+  { c: 'triceps', n: 'Assisted dips', eq: 'Assisted dip machine', p: ['triceps'], s: ['chest', 'shoulders'],
+    st: ['Choose your assistance and grip the handles.', 'Lower your body until your elbows are bent to about 90°.', 'Press back up until your arms are straight.'],
+    tip: ['Stay upright to focus on the triceps.', 'Use plenty of assistance at first.'],
+    bad: ['Dropping too deep.', 'Shoulders rolling forward at the bottom.'], alt: 'Rope pushdowns.' },
+  // Legs
+  { c: 'legs', n: 'Leg press', eq: 'Leg press machine', p: ['quads', 'glutes'], s: ['hamstrings'],
+    st: ['Sit with your back flat on the pad and feet shoulder-width apart on the platform.', 'Release the safety handles.', 'Lower the platform until your knees are around 90°.', 'Press back up without locking your knees, then re-engage the safeties at the end.'],
+    tip: ['Push through your whole foot.', 'Keep your knees in line with your toes.'],
+    bad: ['Lower back lifting off the seat at the bottom.', 'Snapping the knees straight.'], alt: 'Goblet squat to a box.' },
+  { c: 'legs', n: 'Goblet squat', eq: 'Dumbbell or kettlebell', p: ['quads', 'glutes'], s: ['core'],
+    st: ['Hold a dumbbell upright against your chest.', 'Stand with feet about shoulder-width apart, toes slightly out.', 'Sit down between your heels, chest up.', 'Drive through your whole foot to stand.'],
+    tip: ['A great first squat to learn.', 'Squat to a depth you can control.'],
+    bad: ['Heels lifting off the floor.', 'Knees caving inwards.'], alt: 'Bodyweight squat to a bench.' },
+  { c: 'legs', n: 'Leg extensions', eq: 'Leg extension machine', p: ['quads'], s: [],
+    st: ['Adjust the back pad so your knees line up with the machine\'s pivot point.', 'Set the ankle pad on your lower shins.', 'Straighten your knees.', 'Lower slowly.'],
+    tip: ['Hold the side handles to stay seated.', 'Pause briefly at the top.'],
+    bad: ['Knees not lined up with the pivot.', 'Kicking the weight up fast.'], alt: 'Bodyweight squats.' },
+  { c: 'legs', n: 'Seated leg curls', eq: 'Seated leg curl machine', p: ['hamstrings'], s: [],
+    st: ['Line your knees up with the pivot, with the pad just above your heels.', 'Lower the thigh pad so it holds you snugly.', 'Bend your knees to pull the pad down and back.', 'Return slowly.'],
+    tip: ['Keep your hips down on the seat.', 'Control the way back up.'],
+    bad: ['Lifting your hips.', 'Rushing the reps.'], alt: 'Glute bridges.' },
+  { c: 'legs', n: 'Romanian deadlifts', eq: 'Dumbbells or a barbell', p: ['hamstrings', 'glutes'], s: ['back', 'core'],
+    st: ['Stand holding the weights in front of your thighs.', 'With soft knees, push your hips back and slide the weights down your legs, back flat.', 'Lower until you feel a stretch in your hamstrings.', 'Drive your hips forward to stand tall.'],
+    tip: ['Learn the hip hinge with a broomstick or light dumbbells first.', 'This is one to get coached on.'],
+    bad: ['Rounding your back.', 'Bending the knees so much it turns into a squat.'], alt: 'Glute bridges, or hip hinge practice with a dowel.' },
+  { c: 'legs', n: 'Calf raises', eq: 'Calf machine, a step, or bodyweight', p: ['calves'], s: [],
+    st: ['Stand with the balls of your feet on the edge of a step, holding a support.', 'Rise up onto your toes as high as you can.', 'Lower your heels slowly below the step.'],
+    tip: ['Pause at the top and the bottom.', 'Full range beats heavy weight.'],
+    bad: ['Bouncing.', 'Doing tiny partial reps.'], alt: 'Calf raises on flat ground.' },
+  { c: 'legs', n: 'Split squats', eq: 'Bodyweight or dumbbells', p: ['quads', 'glutes'], s: ['hamstrings', 'core'],
+    st: ['Stand in a long, staggered stance.', 'Lower your back knee straight down towards the floor.', 'Push through your front foot to rise.', 'Do all your reps, then switch sides.'],
+    tip: ['Hold onto something for balance while learning.', 'Keep your torso tall.'],
+    bad: ['Feet too close together, making you wobble.', 'Front heel lifting.'], alt: 'Split squats holding a support.' },
+  // Core
+  { c: 'core', n: 'Planks', eq: 'Bodyweight', p: ['core'], s: ['shoulders', 'glutes'],
+    st: ['Place your forearms on the floor, elbows under your shoulders.', 'Step your feet back to make a straight line from head to heels.', 'Brace your core and breathe steadily.', 'Hold for the time you can keep good form.'],
+    tip: ['Short holds with good form beat long sloppy ones.', 'Squeeze your glutes.'],
+    bad: ['Hips sagging or sticking up.', 'Holding your breath.'], alt: 'Plank from your knees, or with hands on a bench.' },
+  { c: 'core', n: 'Dead bugs', eq: 'Bodyweight', p: ['core'], s: [],
+    st: ['Lie on your back with arms pointing up and knees bent at 90° over your hips.', 'Slowly lower one arm and the opposite leg towards the floor.', 'Keep your lower back gently pressed to the floor.', 'Return and switch sides.'],
+    tip: ['Slow is the point.', 'Breathe out as you reach.'],
+    bad: ['Lower back arching off the floor.', 'Rushing.'], alt: 'Move only your legs.' },
+  { c: 'core', n: 'Bird dogs', eq: 'Bodyweight', p: ['core'], s: ['glutes', 'back'],
+    st: ['Start on your hands and knees.', 'Reach one arm forward and the opposite leg back.', 'Keep your hips level and pause.', 'Return and switch sides.'],
+    tip: ['Imagine balancing a cup on your lower back.', 'Reach long rather than high.'],
+    bad: ['Twisting your hips.', 'Arching your back to lift the leg higher.'], alt: 'Move only an arm or only a leg.' },
+  { c: 'core', n: 'Pallof presses', eq: 'Cable machine or resistance band', p: ['core'], s: ['shoulders'],
+    st: ['Set the cable at chest height and stand side-on to it.', 'Hold the handle at the middle of your chest.', 'Press it straight out in front and resist the pull to twist.', 'Bring it back to your chest.'],
+    tip: ['Your core works by not moving.', 'Stand with feet hip-width apart.'],
+    bad: ['Twisting towards the machine.', 'Standing too close so there\'s no tension.'], alt: 'Kneeling Pallof press.' },
+  { c: 'core', n: 'Cable crunches', eq: 'Cable machine with a rope', p: ['core'], s: [],
+    st: ['Kneel facing a high pulley and hold the rope beside your head.', 'Crunch your ribs down towards your hips by rounding your spine.', 'Return slowly.'],
+    tip: ['Your hips should stay still.', 'Use a light, controlled weight.'],
+    bad: ['Pulling with your arms.', 'Sitting back on your heels to move the weight.'], alt: 'Floor crunches or dead bugs.' },
+];
+
+const TERMS = [
+  ['Rep', 'One complete repetition of an exercise.'],
+  ['Set', 'A group of repetitions.'],
+  ['Rest time', 'Time taken between sets.'],
+  ['Form', 'The way an exercise is performed.'],
+  ['Muscle group', 'A group of muscles that work together.'],
+  ['Training split', 'How workouts are divided throughout the week.'],
+  ['Progressive overload', 'Gradually increasing the challenge of training.'],
+  ['Spotter', 'A person who watches and helps you safely during a lift.'],
+];
+
+const ICONS = {
+  dumbbell: '<svg viewBox="0 0 100 60"><rect x="6" y="14" width="14" height="32" rx="3"/><rect x="80" y="14" width="14" height="32" rx="3"/><rect x="20" y="20" width="8" height="20" rx="2"/><rect x="72" y="20" width="8" height="20" rx="2"/><line x1="28" y1="30" x2="72" y2="30"/></svg>',
+  barbell: '<svg viewBox="0 0 100 60"><line x1="2" y1="30" x2="98" y2="30"/><rect x="14" y="8" width="8" height="44" rx="2"/><rect x="24" y="14" width="6" height="32" rx="2"/><rect x="78" y="8" width="8" height="44" rx="2"/><rect x="70" y="14" width="6" height="32" rx="2"/></svg>',
+  machine: '<svg viewBox="0 0 100 60"><rect x="62" y="4" width="22" height="52" rx="3"/><line x1="66" y1="16" x2="80" y2="16"/><line x1="66" y1="24" x2="80" y2="24"/><line x1="66" y1="32" x2="80" y2="32"/><rect x="18" y="30" width="30" height="8" rx="3"/><rect x="18" y="8" width="8" height="24" rx="3"/><line x1="33" y1="38" x2="33" y2="56"/><line x1="48" y1="20" x2="62" y2="20"/></svg>',
+  cable: '<svg viewBox="0 0 100 60"><line x1="10" y1="4" x2="10" y2="56"/><line x1="90" y1="4" x2="90" y2="56"/><line x1="10" y1="4" x2="90" y2="4"/><circle cx="18" cy="12" r="4"/><circle cx="82" cy="12" r="4"/><path d="M18 16 L44 38"/><path d="M82 16 L56 38"/><rect x="38" y="36" width="10" height="6" rx="2"/><rect x="52" y="36" width="10" height="6" rx="2"/></svg>',
+  band: '<svg viewBox="0 0 100 60"><path d="M10 30 C 30 4, 70 56, 90 30"/><path d="M10 36 C 30 10, 70 62, 90 36"/><rect x="2" y="24" width="10" height="18" rx="3"/><rect x="88" y="24" width="10" height="18" rx="3"/></svg>',
+  bench: '<svg viewBox="0 0 100 60"><rect x="10" y="22" width="80" height="10" rx="4"/><line x1="20" y1="32" x2="20" y2="54"/><line x1="80" y1="32" x2="80" y2="54"/><line x1="12" y1="54" x2="28" y2="54"/><line x1="72" y1="54" x2="88" y2="54"/></svg>',
+  plate: '<svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="26"/><circle cx="50" cy="30" r="16"/><circle cx="50" cy="30" r="4"/></svg>',
+};
+const EQUIP = [
+  { n: 'Dumbbells', i: 'dumbbell', what: 'Individual hand weights used for many exercises.', trains: 'Almost every muscle group.', ex: 'Dumbbell bench press',
+    adj: 'Pick the pair by the number on the end. Start light and move up when every rep looks the same.', safe: 'Lift them from the rack with a flat back. Set them down; don\'t drop them.', bad: 'Grabbing the heaviest pair to start. Leaving them on the floor where people trip.' },
+  { n: 'Barbells', i: 'barbell', what: 'Long bars loaded with weight plates for resistance exercises.', trains: 'Legs, back, chest and shoulders.', ex: 'Romanian deadlift',
+    adj: 'Load the same plates on both sides and secure them with collars. Set rack hooks and safety bars to the right height.', safe: 'Learn barbell lifts from a qualified coach. Use safety bars, and a spotter when appropriate.', bad: 'Uneven loading. Skipping collars. Lifting heavy before the technique is learned.' },
+  { n: 'Weight machines', i: 'machine', what: 'Guided equipment that provides resistance along a set path.', trains: 'Each machine targets a specific group.', ex: 'Machine chest press',
+    adj: 'Adjust the seat and pads so your joints line up with the machine\'s pivot (often marked with a dot). Set the pin in the weight stack.', safe: 'Check the pin is fully in. Read the instruction sticker on the machine.', bad: 'Not adjusting the seat. Letting the stack slam down.' },
+  { n: 'Cable machines', i: 'cable', what: 'Adjustable pulleys for pushing, pulling and isolation exercises.', trains: 'Everything: chest, back, shoulders, arms, core.', ex: 'Seated cable row',
+    adj: 'Slide the pulley up or down to change the angle. Clip on a handle, rope or bar. Set the weight with the pin.', safe: 'Check the attachment is clipped on securely. Return the weight slowly; don\'t let go mid-rep.', bad: 'Standing in the wrong spot so the cable rubs. Letting the cable snap back.' },
+  { n: 'Resistance bands', i: 'band', what: 'Elastic bands that provide resistance.', trains: 'Great for warm-ups, shoulders, arms and glutes.', ex: 'Band pull-aparts',
+    adj: 'Thicker or darker bands are usually harder. Stand further away for more resistance.', safe: 'Check for tears before use. Anchor them securely, away from your face.', bad: 'Using a worn band. Letting it snap back.' },
+  { n: 'Benches', i: 'bench', what: 'Support for seated, lying and incline exercises.', trains: 'Supports chest, shoulder, arm and back exercises.', ex: 'Incline dumbbell press',
+    adj: 'Adjustable benches have a pin or lever for the back and seat. Check it clicks into place.', safe: 'Make sure it\'s stable and the pins are locked before sitting down.', bad: 'Not checking the angle has locked. Leaving it in the walkway.' },
+  { n: 'Weight plates', i: 'plate', what: 'Plates added to barbells or plate-loaded machines.', trains: 'Whatever the bar or machine trains.', ex: 'Leg press (plate-loaded)',
+    adj: 'Check the weight printed on each plate. Load the same on both sides.', safe: 'Carry plates close to your body. Load and unload evenly so the bar doesn\'t tip.', bad: 'Unloading one side completely first. Leaving plates on the bar when you\'re done.' },
+];
+
+const SAFE = [
+  ['Technique first', 'Always learn proper technique before increasing resistance.'],
+  ['Follow the instructions', 'Use equipment the way it\'s designed; read the sticker on machines.'],
+  ['Ask for help', 'Ask a qualified instructor about anything unfamiliar.'],
+  ['Adjust it', 'Make sure seats, pads and pins are set correctly for you.'],
+  ['Right shoes', 'Wear closed, supportive footwear.'],
+  ['Clear space', 'Keep your workout area free of weights, bags and bottles.'],
+  ['Spotter', 'Use a spotter when appropriate for exercises that need one.'],
+  ['No competing', 'Don\'t try to match other gym members. Train at your level.'],
+  ['Listen to pain', 'Don\'t ignore pain. Stop and get it checked.'],
+  ['Recover', 'Allow enough recovery between sessions.'],
+];
+
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const SPLITS = [
+  { n: 'Full body', d: 'Trains the major muscle groups in each workout.', w: ['Full', '', 'Full', '', 'Full', '', ''],
+    pro: ['Simple to plan and learn', 'Each muscle gets practised often', 'Missing a day matters less'], con: ['Sessions can get long', 'Less time for each muscle group'] },
+  { n: 'Upper / lower', d: 'Separates upper-body and lower-body workouts.', w: ['Upper', 'Lower', '', 'Upper', 'Lower', '', ''],
+    pro: ['Shorter sessions than full body', 'Easy to balance the week'], con: ['Needs about four days a week', 'Harder if your schedule changes'] },
+  { n: 'Push / pull / legs', d: 'Separates pushing muscles, pulling muscles and legs.', w: ['Push', 'Pull', 'Legs', '', 'Push', 'Pull', ''],
+    pro: ['Groups muscles that work together', 'Clear focus each day'], con: ['Needs more days to train everything twice', 'Usually better for more experienced lifters'] },
+  { n: 'Body part', d: 'Focuses on different muscle groups on different days.', w: ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', '', ''],
+    pro: ['Lots of variety for each muscle', 'Easy to understand'], con: ['Each muscle trained only once a week', 'Needs many days, so less suited to beginners'] },
+];
+
+const FAQ = [
+  ['How many days should a beginner exercise?', 'Many beginners start with two or three strength sessions a week on non-consecutive days, which leaves time to recover. Health guidelines for young people (CDC) recommend being active every day, with muscle-strengthening activity on at least three days a week. That can include sports and play as well as the gym.'],
+  ['How long should a workout take?', 'Often 30 to 60 minutes including your warm-up is plenty. Quality and consistency matter more than length.'],
+  ['How do I choose the right weight?', 'Pick a weight you can lift for every rep with good form, finishing the set feeling like you could still do a couple more. If your form breaks down, it\'s too heavy.'],
+  ['What is the difference between sets and reps?', 'A rep is one complete movement. A set is a group of reps. For example, “2 sets of 10” means 10 reps, rest, then 10 more.'],
+  ['Do I need to use free weights?', 'No. Machines, cables, bands and bodyweight all build strength. Free weights are useful to learn over time, ideally with guidance.'],
+  ['Are machines or dumbbells better?', 'Neither is “better”. Machines guide the movement and are easier to learn. Dumbbells let you move more freely and train balance. Most people use both.'],
+  ['What is progressive overload?', 'Gradually making training a bit harder over time (more reps, a little more weight, an extra set or better control) so your body keeps adapting.'],
+  ['Why are rest days important?', 'Your body repairs and adapts during rest, not during the workout itself. Rest days help you come back stronger and lower the chance of overdoing it.'],
+  ['Should I warm up before every workout?', 'Yes. A few minutes of light cardio plus dynamic movements prepares your muscles and joints. Then do a light set before your working sets.'],
+  ['What should I do if an exercise hurts?', 'Stop. Muscle effort is normal, but sharp, sudden or joint pain is not. Don\'t train through it; talk to a healthcare professional if it continues.'],
+  ['How do I know if my technique is correct?', 'Ask a qualified trainer to watch you, compare against reliable guides like the library here, and film yourself from the side to check.'],
+  ['How long does it take to notice improvements?', 'It varies from person to person. Many people notice exercises feeling easier and more controlled within a few weeks as coordination improves. Bigger strength changes take months of consistent training.'],
+];
+
+/* ---------- Body diagrams ---------- */
+const MIR = (fn) => fn(false) + fn(true);
+const E = (cx, cy, rx, ry, k, cls = '') => MIR((m) => `<ellipse ${k ? `class="m${cls}" data-m="${k}"` : ''} cx="${m ? 220 - cx : cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`);
+const SIL = `<g class="sil"><circle cx="110" cy="34" r="22"/><rect x="100" y="52" width="20" height="18" rx="4"/><path d="M68 74 Q110 62 152 74 L162 98 L150 200 Q110 214 70 200 L58 98 Z"/><path d="M70 192 Q110 210 150 192 L156 246 Q110 258 64 246 Z"/>${E(50, 132, 14, 52)}${E(42, 226, 11, 46)}${E(38, 280, 9, 12)}${E(88, 296, 24, 64)}${E(88, 390, 15, 50)}${E(86, 446, 15, 8)}</g>`;
+function muscles(view) {
+  const out = [];
+  const add = (k, s) => out.push([k, s]);
+  if (view === 'front') {
+    add('shoulders', E(60, 92, 17, 19).replace(/<ellipse /g, '<ellipse data-k '));
+    add('chest', '<path d="M108 80 L80 82 Q66 96 76 114 Q94 122 108 114 Z"/><path d="M112 80 L140 82 Q154 96 144 114 Q126 122 112 114 Z"/>');
+    add('biceps', E(50, 136, 10, 28));
+    add('core', '<rect x="88" y="122" width="44" height="76" rx="12"/>');
+    add('quads', E(88, 290, 18, 50));
+    add('calves', E(91, 388, 8, 28));
+  } else {
+    add('back', '<path d="M110 60 L80 80 L110 126 L140 80 Z"/><path d="M80 100 Q64 140 86 184 L106 170 L106 126 Z"/><path d="M140 100 Q156 140 134 184 L114 170 L114 126 Z"/>');
+    add('shoulders', E(60, 92, 17, 19));
+    add('triceps', E(50, 134, 10, 28));
+    add('core', '<rect x="97" y="172" width="26" height="30" rx="8"/>');
+    add('glutes', E(94, 226, 18, 20));
+    add('hamstrings', E(88, 296, 16, 46));
+    add('calves', E(88, 380, 13, 32));
+  }
+  return out;
+}
+const LABELS = {
+  front: [['shoulders', 'Shoulders', -66, 92, 44], ['biceps', 'Biceps', -66, 140, 40], ['quads', 'Quads', -66, 290, 70], ['chest', 'Chest', 232, 98, 140], ['core', 'Core', 232, 160, 132], ['calves', 'Calves', 232, 388, 138]],
+  back: [['back', 'Back', -66, 110, 82], ['glutes', 'Glutes', -66, 226, 76], ['calves', 'Calves', -66, 380, 75], ['triceps', 'Triceps', 232, 134, 180], ['hamstrings', 'Hamstrings', 232, 296, 148], ['core', 'Lower back', 232, 186, 123]],
+};
+function bodySVG(view, hi, big) {
+  const p = hi?.p || [], s = hi?.s || [];
+  let g = '';
+  for (const [k, shapes] of muscles(view)) {
+    const cls = p.includes(k) ? ' p' : s.includes(k) ? ' s' : '';
+    g += shapes.replace(/<(ellipse|path|rect)( data-k)?( class="[^"]*" data-m="[^"]*")?/g, `<$1 class="m${cls}" data-m="${k}"`);
+  }
+  if (view === 'front') g += '<g class="abl"><line x1="110" y1="124" x2="110" y2="196"/><line x1="90" y1="148" x2="130" y2="148"/><line x1="90" y1="172" x2="130" y2="172"/></g>';
+  let labels = '';
+  if (big) {
+    for (const [k, t, x, y, tx] of LABELS[view]) {
+      const right = x > 110;
+      labels += right
+        ? `<line x1="${tx}" y1="${y}" x2="196" y2="${y}"/><text data-m="${k}" x="200" y="${y + 5}">${t}</text>`
+        : `<line x1="24" y1="${y}" x2="${tx}" y2="${y}"/><text data-m="${k}" x="20" y="${y + 5}" text-anchor="end">${t}</text>`;
+    }
+  }
+  const vb = big ? '-80 0 390 460' : '20 0 180 460';
+  return `<svg class="body" viewBox="${vb}" role="img" aria-label="${view} view of the body">${SIL}${g}${labels}</svg>`;
+}
+
+/* ---------- Render ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+$('#terms').innerHTML = TERMS.map(([t, m]) => `<div class="flip" tabindex="0" role="button" aria-label="${t}: ${m}"><div class="flip-in"><div class="flip-f"><b>${t}</b><small>Flip ↻</small></div><div class="flip-b">${m}</div></div></div>`).join('');
+document.querySelectorAll('#terms .flip').forEach((f) => {
+  f.addEventListener('click', () => f.classList.toggle('on'));
+  f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('on'); } });
+});
+
+// Muscle map
+$('#bigMap').innerHTML = `<figure>${bodySVG('front', null, true)}<figcaption>Front</figcaption></figure><figure>${bodySVG('back', null, true)}<figcaption>Back</figcaption></figure>`;
+function showMuscle(k) {
+  const m = MUSCLES[k];
+  document.querySelectorAll('#bigMap [data-m]').forEach((el) => el.classList.toggle('on', el.dataset.m === k));
+  const list = EX.filter((e) => e.p.includes(k)).map((e) => e.n);
+  $('#mInfo').innerHTML = `<div class="eyebrow">Muscle group</div><h3>${m.name}</h3><div class="sci">${m.sci}</div><p class="does">${m.does}</p><p class="muted" style="margin-bottom:10px">Exercises that train it:</p><div class="chips">${list.map((n) => `<span class="chip">${n}</span>`).join('')}</div><a class="btn btn-volt" style="margin-top:22px" href="#library" data-show="${k}">See ${m.name.toLowerCase()} exercises →</a>`;
+}
+$('#bigMap').addEventListener('click', (e) => { const k = e.target.closest('[data-m]')?.dataset.m; if (k) showMuscle(k); });
+$('#mInfo').addEventListener('click', (e) => { const k = e.target.closest('[data-show]')?.dataset.show; if (k) setFilter({ muscle: k }); });
+showMuscle('chest');
+
+// Library
+$('#lib').innerHTML = EX.map((e, i) => `<button class="ex" data-i="${i}" data-c="${e.c}"><span class="ex-go" aria-hidden="true">→</span><div class="ex-fig" aria-hidden="true">${bodySVG('front', e)}${bodySVG('back', e)}</div><span class="ex-cat">${CATS[e.c]}</span><h3>${e.n}</h3><p>${e.eq}</p></button>`).join('');
+let filter = { cat: 'all' };
+function renderBar() {
+  const chips = [['all', 'All'], ...Object.entries(CATS)].map(([k, t]) => `<button class="chip ${filter.cat === k ? 'on' : ''}" data-cat="${k}">${t}</button>`).join('');
+  const m = filter.muscle ? `<button class="chip on" data-cat="all">${MUSCLES[filter.muscle].name} ✕</button>` : '';
+  const n = document.querySelectorAll('.ex:not(.hide)').length;
+  $('#libBar').innerHTML = chips + m + `<span class="lib-count">${n} exercise${n === 1 ? '' : 's'}</span>`;
+}
+function setFilter(f) {
+  filter = f.muscle ? { cat: null, muscle: f.muscle } : { cat: f.cat };
+  document.querySelectorAll('.ex').forEach((el) => {
+    const e = EX[el.dataset.i];
+    const show = filter.muscle ? e.p.includes(filter.muscle) || e.s.includes(filter.muscle) : filter.cat === 'all' || e.c === filter.cat;
+    el.classList.toggle('hide', !show);
+  });
+  renderBar();
+  window.ScrollTrigger?.refresh();
+  if (window.gsap && document.documentElement.classList.contains('fx')) gsap.fromTo('.ex:not(.hide)', { y: 40, opacity: 0, rotationX: -30 }, { y: 0, opacity: 1, rotationX: 0, stagger: 0.03, duration: 0.5, ease: 'back.out(1.6)', overwrite: true });
+}
+$('#libBar').addEventListener('click', (e) => { const c = e.target.closest('[data-cat]')?.dataset.cat; if (c) setFilter({ cat: c }); });
+renderBar();
+
+// Modal
+const modal = $('#modal');
+let lastFocus;
+function openEx(i, x, y) {
+  const e = EX[i];
+  const mus = (arr) => arr.map((k) => MUSCLES[k].name).join(', ');
+  $('#sheet').innerHTML = `
+    <div class="sheet-fig"><div class="bodies">${bodySVG('front', e)}${bodySVG('back', e)}</div>
+      <div class="legend"><span><i style="background:var(--volt)"></i>Main muscles</span>${e.s.length ? '<span><i style="background:rgba(200,255,46,.38)"></i>Also working</span>' : ''}</div></div>
+    <div>
+      <div class="eyebrow">${CATS[e.c]} · Exercise ${i + 1} of ${EX.length}</div>
+      <h2 id="mTitle">${e.n}</h2>
+      <div class="facts"><div><small>Muscles</small>${mus(e.p)}${e.s.length ? `<br><span class="muted">+ ${mus(e.s)}</span>` : ''}</div><div><small>Equipment</small>${e.eq}</div></div>
+      <h4>Step by step</h4><ol>${e.st.map((t) => `<li>${t}</li>`).join('')}</ol>
+      <h4>Form tips</h4><ol>${e.tip.map((t) => `<li>${t}</li>`).join('')}</ol>
+      <h4>Common mistakes</h4><ol class="bad">${e.bad.map((t) => `<li>${t}</li>`).join('')}</ol>
+      <div class="alt"><b>Easier option:</b> ${e.alt}</div>
+      <p class="note">Learn new exercises with light resistance, and ask a qualified trainer to check your technique.</p>
+    </div>`;
+  const sheet = $('.sheet', modal);
+  sheet.style.setProperty('--ox', (x ?? innerWidth / 2) + 'px');
+  sheet.style.setProperty('--oy', (y ?? innerHeight / 2) + 'px');
+  sheet.scrollTop = 0;
+  lastFocus = document.activeElement;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('show')));
+  sheet.focus();
+}
+function closeEx() {
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  setTimeout(() => modal.classList.remove('open'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500);
+  lastFocus?.focus();
+}
+$('#lib').addEventListener('click', (e) => {
+  const b = e.target.closest('.ex');
+  if (b) openEx(+b.dataset.i, e.clientX || undefined, e.clientY || undefined);
+});
+modal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeEx(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (modal.classList.contains('open')) closeEx(); else setMenu(false); } });
+
+// Equipment
+$('#eqTrack').innerHTML = EQUIP.map((q) => `<div class="eq" tabindex="0" role="button" aria-label="${q.n}, flip for set-up and safety"><div class="flip-in">
+  <div class="flip-f"><div class="icon">${ICONS[q.i]}</div><b>${q.n}</b><dl><dt>What it is</dt><dd>${q.what}</dd><dt>Trains</dt><dd>${q.trains}</dd><dt>Example exercise</dt><dd>${q.ex}</dd></dl><span class="turn">Flip for set-up &amp; safety ↻</span></div>
+  <div class="flip-b"><h3>${q.n}</h3><dl><dt>How to adjust it</dt><dd>${q.adj}</dd><dt>Use it safely</dt><dd>${q.safe}</dd><dt>Common mistakes</dt><dd>${q.bad}</dd></dl><span class="turn">Flip back ↻</span></div>
+</div></div>`).join('') + `<div class="eq" style="cursor:default"><div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center"><h3>Gym etiquette</h3><ul class="dash"><li>Return weights to the rack</li><li>Wipe down equipment after use</li><li>Let others use machines between your sets</li><li>Don't hog several pieces of kit at once</li></ul></div></div>`;
+document.querySelectorAll('#eqTrack .eq[role]').forEach((f) => {
+  f.addEventListener('click', () => f.classList.toggle('on'));
+  f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('on'); } });
+});
+
+// Safety
+$('#safeList').innerHTML = SAFE.map(([t, d]) => `<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+// Splits
+function showSplit(i) {
+  const s = SPLITS[i];
+  document.querySelectorAll('#splitTabs button').forEach((b, j) => b.setAttribute('aria-selected', String(i === j)));
+  $('#splitPanel').innerHTML = `<h3>${s.n}</h3><p>${s.d}</p><div class="week">${DAYS.map((d, j) => `<div class="${s.w[j] ? 'tr' : ''}"><small>${d}</small>${s.w[j] || 'Rest'}</div>`).join('')}</div><p class="muted" style="font-size:14px">Example week only.</p><div class="pc"><div><h4>Advantages</h4><ul class="dash">${s.pro.map((t) => `<li>${t}</li>`).join('')}</ul></div><div class="con"><h4>Limitations</h4><ul class="dash">${s.con.map((t) => `<li>${t}</li>`).join('')}</ul></div></div>`;
+  if (window.gsap && document.documentElement.classList.contains('fx')) gsap.fromTo('#splitPanel .week div', { y: 30, opacity: 0, scale: 0.8 }, { y: 0, opacity: 1, scale: 1, stagger: 0.05, duration: 0.45, ease: 'back.out(2)' });
+}
+$('#splitTabs').innerHTML = SPLITS.map((s, i) => `<button role="tab" data-i="${i}">${s.n}</button>`).join('');
+$('#splitTabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showSplit(+b.dataset.i); });
+showSplit(0);
+
+// FAQ
+$('#faqList').innerHTML = FAQ.map(([q, a], i) => `<details><summary><b>${String(i + 1).padStart(2, '0')}</b>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`).join('');
+
+// Workout log
+const SAMPLE = [['Chest press', '2', '10', 'Practised controlled movement'], ['Lat pulldown', '2', '10', 'Focused on technique'], ['Goblet squat', '2', '10', 'Worked on balance']];
+let rows = [];
+try { rows = JSON.parse(localStorage.getItem('gymguide-log') || '[]'); } catch { rows = []; }
+function drawLog() {
+  $('#logBody').innerHTML = SAMPLE.map((r) => `<tr><td>${r[0]}<span class="ex-tag">Example</span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td></td></tr>`).join('')
+    + rows.map((r, i) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><button class="log-del" data-del="${i}">Remove</button></td></tr>`).join('');
+}
+function saveLog() { try { localStorage.setItem('gymguide-log', JSON.stringify(rows)); } catch {} }
+$('#logForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  rows.push(['ex', 'sets', 'reps', 'notes'].map((k) => String(f.get(k) || '').trim()));
+  saveLog(); drawLog(); e.target.reset(); e.target.ex.focus();
+  window.gsap && gsap.from('#logBody tr:last-child', { x: 80, opacity: 0, duration: 0.5, ease: 'back.out(2)' });
+});
+$('#logBody').addEventListener('click', (e) => { const i = e.target.closest('[data-del]')?.dataset.del; if (i != null) { rows.splice(+i, 1); saveLog(); drawLog(); } });
+drawLog();
+
+// Menu
+const menuBtn = $('#menuBtn');
+function setMenu(on) {
+  document.documentElement.classList.toggle('menu-open', on);
+  menuBtn.setAttribute('aria-expanded', String(on));
+  $('span', menuBtn).textContent = on ? 'Close' : 'Menu';
+}
+menuBtn.addEventListener('click', () => setMenu(!document.documentElement.classList.contains('menu-open')));
+$('#menu').addEventListener('click', (e) => {
+  const a = e.target.closest('a');
+  if (!a) return;
+  e.preventDefault();
+  setMenu(false);
+  const t = document.querySelector(a.getAttribute('href'));
+  setTimeout(() => t && (a.getAttribute('href') === '#top' ? scrollTo({ top: 0 }) : t.scrollIntoView()), 350);
+});
+
+// Scroll progress + plain-page nav
+const nav = $('#nav'), bar = $('#progress');
+addEventListener('scroll', () => {
+  bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  if (!document.documentElement.classList.contains('fx')) nav.classList.toggle('solid', scrollY > 40);
+}, { passive: true });
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  const fx = document.documentElement.classList.contains('fx') && window.gsap && window.ScrollTrigger;
+  const canvas = document.getElementById('stage');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch {
+    canvas.remove();
+  }
+
+  const state = { side: 1, y: 0, drop: fx ? 9 : 0, tilt: -0.42, scale: 1, spin: 0.35, zoom: 0, turn: 0 };
+  let baseScale = 1, restX = 0, restY = 0;
+  let scene, camera, pivot, spinner, knurl, dust, dustPos, dustSeeds = [];
+  const COUNT = fx ? 160 : 0;
+
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.5 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+    camera.position.set(0, 0, 9);
+    const key = new THREE.DirectionalLight(0xffffff, 2.4);
+    key.position.set(3, 4, 5);
+    const rim = new THREE.DirectionalLight(0xc8ff2e, 4);
+    rim.position.set(-4, 2, -3);
+    const rim2 = new THREE.DirectionalLight(0xff5b1f, 2.2);
+    rim2.position.set(4, -3, -2);
+    scene.add(key, rim, rim2);
+
+    // Knurled grip texture: a fine diamond crosshatch.
+    const S = 512, c = document.createElement('canvas');
+    c.width = c.height = S;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#9a9a9a'; ctx.fillRect(0, 0, S, S);
+    ctx.lineWidth = 3;
+    for (let i = -S; i < S * 2; i += 16) {
+      ctx.strokeStyle = '#3a3a3a';
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + S, S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(i, S); ctx.lineTo(i + S, 0); ctx.stroke();
+    }
+    knurl = new THREE.CanvasTexture(c);
+    knurl.wrapS = knurl.wrapT = THREE.RepeatWrapping;
+    knurl.repeat.set(3, 3);
+    knurl.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    const chrome = new THREE.MeshStandardMaterial({ color: 0xe6e6ea, metalness: 1, roughness: 0.18, envMapIntensity: 2.2 });
+    const grip = new THREE.MeshStandardMaterial({ color: 0xdedee2, metalness: 1, roughness: 0.38, bumpMap: knurl, bumpScale: 2.5, envMapIntensity: 2 });
+    const rubber = new THREE.MeshStandardMaterial({ color: 0x141416, metalness: 0.1, roughness: 0.5, envMapIntensity: 0.9 });
+    const volt = new THREE.MeshStandardMaterial({ color: 0xc8ff2e, emissive: 0x6a8a10, emissiveIntensity: 0.6, roughness: 0.35 });
+
+    pivot = new THREE.Group();
+    const axis = new THREE.Group();
+    axis.rotation.z = Math.PI / 2;
+    spinner = new THREE.Group();
+    axis.add(spinner);
+    pivot.add(axis);
+
+    spinner.add(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 1.62, 64), grip));
+    for (const sgn of [-1, 1]) {
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.12, 64), chrome);
+      collar.position.y = sgn * 0.86;
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.56, 6), rubber);
+      head.position.y = sgn * 1.2;
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.632, 0.632, 0.07, 6), volt);
+      band.position.y = sgn * 1.2;
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.03, 64), chrome);
+      cap.position.y = sgn * 1.49;
+      const inner = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.03, 64), chrome);
+      inner.position.y = sgn * 0.91;
+      spinner.add(collar, head, band, cap, inner);
+    }
+    scene.add(pivot);
+
+    // Chalk dust.
+    dustPos = new Float32Array(Math.max(COUNT, 1) * 3);
+    dustSeeds = Array.from({ length: COUNT }, () => ({ x: (Math.random() - 0.5) * 12, y: (Math.random() - 0.5) * 8, z: (Math.random() - 0.5) * 5 - 1, v: 0.1 + Math.random() * 0.3, w: Math.random() * 6 }));
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    dust = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xf2f0ea, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false }));
+    scene.add(dust);
+  }
+
+  function resize() {
+    const w = innerWidth, h = innerHeight, narrow = w < 761;
+    const visibleW = 5.16 * (w / h);
+    baseScale = narrow ? 0.55 : 0.95;
+    restX = narrow ? 0 : visibleW * 0.25;
+    restY = narrow ? -0.3 : 0;
+    if (renderer) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  let lastY = scrollY, velocity = 0, kick = 0, last = performance.now(), sceneEnd = Infinity, slowFrames = 0, skewTo = null;
+  const marquees = [...document.querySelectorAll('.marquee div')].flatMap((el) => el.getAnimations());
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000, 0.05);
+    slowFrames = t - last > 40 ? slowFrames + 1 : 0;
+    if (slowFrames > 30 && renderer && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight, false); }
+    last = t;
+    const dy = scrollY - lastY;
+    lastY = scrollY;
+    velocity += (dy * 0.012 - velocity) * 0.12;
+    kick *= 0.94;
+    const speed = Math.abs(velocity);
+    marquees.forEach((a) => { a.playbackRate = 1 + Math.min(speed * 5, 9); });
+    if (skewTo) skewTo(gsap.utils.clamp(-10, 10, velocity * -4));
+
+    const live = scrollY < sceneEnd + innerHeight;
+    if (renderer) canvas.style.visibility = live ? 'visible' : 'hidden';
+    if (renderer && live) {
+      const z = state.zoom, free = 1 - z;
+      spinner.rotation.y += dt * (state.spin + speed * 1.5);
+      pivot.position.set(
+        (state.side * restX + mx * 0.3) * free,
+        (restY + state.y + state.drop - my * 0.18 + Math.sin(t * 0.0011) * 0.06) * free + state.drop * z,
+        0,
+      );
+      pivot.rotation.z = (state.tilt + mx * 0.1) * free;
+      pivot.rotation.y = (0.45 + state.turn + mx * 0.35) * free;
+      pivot.rotation.x = (0.15 + my * 0.12) * free;
+      pivot.scale.setScalar(lerp(baseScale * state.scale, 16, z));
+
+      for (let i = 0; i < COUNT; i++) {
+        const s = dustSeeds[i];
+        s.y += dt * (s.v + speed * 1.2 + kick * 7);
+        s.w += dt;
+        if (s.y > 4.5) { s.y = -4.5; s.x = (Math.random() - 0.5) * 12; }
+        dustPos[i * 3] = s.x + Math.sin(s.w) * 0.15 + kick * (s.x > 0 ? 1 : -1) * 0.4;
+        dustPos[i * 3 + 1] = s.y;
+        dustPos[i * 3 + 2] = s.z;
+      }
+      if (COUNT) dust.geometry.attributes.position.needsUpdate = true;
+      renderer.render(scene, camera);
+    }
+    if (fx) requestAnimationFrame(frame);
+  }
+
+  if (!fx) {
+    document.documentElement.classList.remove('fx');
+    frame(performance.now());
+  } else {
+    window.__fx = true;
+    history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.ticker.lagSmoothing(0);
+    const r = gsap.utils.random;
+    const narrowNow = innerWidth < 761;
+
+    const split = (el) => {
+      el.setAttribute('aria-label', el.textContent.trim());
+      [...el.childNodes].forEach((n) => {
+        if (n.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span');
+          w.className = 'w';
+          w.setAttribute('aria-hidden', 'true');
+          [...part].forEach((ch) => { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; w.append(c); });
+          frag.append(w);
+        });
+        n.replaceWith(frag);
+      });
+    };
+    document.querySelectorAll('[data-split]').forEach(split);
+
+    // Custom cursor.
+    const cur = document.getElementById('cursor');
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const cx = gsap.quickTo(cur, 'x', { duration: 0.25, ease: 'power3.out' });
+      const cy = gsap.quickTo(cur, 'y', { duration: 0.25, ease: 'power3.out' });
+      addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
+      document.addEventListener('pointerover', (e) => cur.classList.toggle('big', !!e.target.closest('a, button, .flip, .eq, [data-m], summary')));
+    }
+
+    // Load-in.
+    const heroChars = gsap.utils.toArray('#hero .c');
+    gsap.set(heroChars, { yPercent: 115, rotation: () => r(-120, 120) });
+    gsap.set('.hero-foot', { y: 50, opacity: 0 });
+    gsap.set('#nav', { y: -90 });
+    gsap.timeline({ delay: 0.15 })
+      
+      .to(state, { drop: 0, duration: 1.3, ease: 'bounce.out', onUpdate() { if (state.drop < 0.02 && !kick) kick = 1; } }, 0.25)
+      .to(state, { turn: Math.PI * 2, duration: 1.6, ease: 'power3.out' }, 0.25)
+      .to(heroChars, { yPercent: 0, rotation: 0, duration: 0.8, stagger: 0.03, ease: 'back.out(1.8)' }, 0.5)
+      .to('#nav', { y: 0, duration: 0.7, ease: 'power3.out' }, 0.9)
+      .to('.hero-foot', { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, 1);
+
+    // Opening scroll: fly into the grip, come out, slam the three words.
+    const words = gsap.utils.toArray('.word');
+    const main = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#scene', start: 'top top', end: '+=700%', pin: true, scrub: 0.5, anticipatePin: 1 } });
+    const lines = gsap.utils.toArray('#hero .line');
+    main
+      .to(lines[0], { xPercent: -160, skewX: -25, duration: 0.9, ease: 'power2.in' }, 0)
+      .to(lines[1], { xPercent: 220, skewX: 25, duration: 0.9, ease: 'power2.in' }, 0.05)
+      .to(lines[2], { xPercent: -160, skewX: -25, duration: 0.9, ease: 'power2.in' }, 0.1)
+      .fromTo('.hero-foot', { y: 0, opacity: 1 }, { y: 90, opacity: 0, duration: 0.5, ease: 'power2.in', immediateRender: false }, 0)
+      .to(state, { zoom: 1, spin: 9, duration: 1.2, ease: 'power3.in' }, 0)
+      .set('#hero', { autoAlpha: 0 }, 1.15)
+      .to(state, { zoom: 0, spin: 0.6, tilt: Math.PI * 4 - 0.42, turn: Math.PI * 2, duration: 1.1, ease: 'power3.out' }, 1.35);
+
+    const slamIn = (i, at) => {
+      const p = words[i];
+      main
+        .set(p, { autoAlpha: 1 }, at)
+        .fromTo(p.querySelectorAll('.c'), { yPercent: 170, scale: 3, rotation: () => r(-360, 360), rotationY: () => r(-360, 360), opacity: 0 }, { yPercent: 0, scale: 1, rotation: 0, rotationY: 0, opacity: 1, duration: 0.5, stagger: 0.035, ease: 'back.out(1.6)' }, at)
+        .fromTo(p.querySelectorAll('.eyebrow, p'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, at + 0.3);
+    };
+    const blowOut = (i, at) => {
+      const p = words[i];
+      main
+        .to(p.querySelectorAll('.c'), { x: () => r(-900, 900), y: () => r(-600, 600), rotation: () => r(-720, 720), rotationY: () => r(-360, 360), scale: () => r(0.4, 2.2), opacity: 0, duration: 0.6, stagger: 0.012, ease: 'power2.in' }, at)
+        .to(p.querySelectorAll('.eyebrow, p'), { opacity: 0, y: -40, duration: 0.3, ease: 'power2.in' }, at)
+        .set(p, { autoAlpha: 0 }, at + 0.75);
+    };
+    main.to(state, { y: narrowNow ? -1.4 : 0, scale: narrowNow ? 0.85 : 1, duration: 1 }, 1.35);
+    slamIn(0, 1.75);
+    blowOut(0, 3.3);
+    main
+      .to('#bg', { backgroundColor: '#D9420F', duration: 0.7, ease: 'power2.inOut' }, 3.4)
+      .to(state, { side: -1, tilt: Math.PI * 8 + 0.42, turn: Math.PI * 5, spin: 12, duration: 1, ease: 'power2.inOut' }, 3.3)
+      .to(state, { spin: 0.6, duration: 0.5 }, 4.3);
+    slamIn(1, 3.9);
+    blowOut(1, 5.4);
+    main
+      .to('#bg', { backgroundColor: '#2E22C9', duration: 0.7, ease: 'power2.inOut' }, 5.5)
+      .to(state, { side: 1, tilt: Math.PI * 12 - 0.42, turn: Math.PI * 8, spin: 12, duration: 1, ease: 'power2.inOut' }, 5.4)
+      .to(state, { spin: 0.6, duration: 0.5 }, 6.4);
+    slamIn(2, 6);
+    blowOut(2, 7.5);
+    main
+      .to('#bg', { backgroundColor: '#0A0A0B', duration: 0.6 }, 7.5)
+      .to(state, { y: 9, tilt: Math.PI * 16, spin: 20, duration: 0.9, ease: 'power3.in' }, 7.5)
+      .to({}, { duration: 0.1 }, 8.4);
+
+    sceneEnd = main.scrollTrigger.end;
+    ScrollTrigger.create({ start: () => main.scrollTrigger.end, end: 'max', toggleClass: { targets: '#nav', className: 'solid' } });
+    ScrollTrigger.addEventListener('refresh', () => { sceneEnd = main.scrollTrigger.end; });
+
+
+    // Every section heading punches in letter by letter.
+    document.querySelectorAll('.sec-head h2').forEach((h) => {
+      gsap.fromTo(h.querySelectorAll('.c'),
+        { yPercent: 150, rotation: () => r(-260, 260), rotationY: () => r(-540, 540), scale: 2.6, opacity: 0 },
+        { yPercent: 0, rotation: 0, rotationY: 0, scale: 1, opacity: 1, stagger: 0.03, ease: 'back.out(1.6)', scrollTrigger: { trigger: h, start: 'top 85%', end: 'top 40%', scrub: 0.5 } });
+    });
+
+    // Generic rise-ins.
+    gsap.utils.toArray('.rise').forEach((el) => gsap.from(el, { y: 70, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+    gsap.utils.toArray('.rise-g').forEach((g) => gsap.from(g.children, { y: 120, scale: 0.4, rotation: () => r(-160, 160), rotationY: () => r(-90, 90), opacity: 0, stagger: 0.08, duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: g, start: 'top 88%', once: true } }));
+    gsap.from('#terms .flip', { y: 80, rotationY: -540, opacity: 0, stagger: 0.06, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '#terms', start: 'top 85%', once: true } });
+
+    // Muscle diagram draws in, muscles light up one by one.
+    gsap.from('#bigMap figure', { y: 100, opacity: 0, stagger: 0.15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#bigMap', start: 'top 80%', once: true } });
+    gsap.fromTo('#bigMap .m', { fill: '#C8FF2E' }, { fill: '#2E2E35', stagger: 0.05, duration: 0.6, clearProps: 'fill', scrollTrigger: { trigger: '#bigMap', start: 'top 60%', once: true } });
+
+    // Library cards swing up off their back edge.
+    ScrollTrigger.batch('.ex', {
+      start: 'top 92%', once: true,
+      onEnter: (els) => gsap.fromTo(els, { y: 160, rotationX: -70, opacity: 0, transformOrigin: '50% 100%' }, { y: 0, rotationX: 0, opacity: 1, stagger: 0.06, duration: 0.9, ease: 'power3.out', overwrite: true }),
+    });
+    // Cards tilt towards the cursor.
+    if (matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.ex').forEach((card) => {
+        const rx = gsap.quickTo(card, 'rotationX', { duration: 0.4 }), ry = gsap.quickTo(card, 'rotationY', { duration: 0.4 });
+        card.addEventListener('pointermove', (e) => { const b = card.getBoundingClientRect(); ry(((e.clientX - b.left) / b.width - 0.5) * 16); rx(-((e.clientY - b.top) / b.height - 0.5) * 16); });
+        card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+      });
+    }
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 761px)', () => {
+      // Equipment: pinned sideways ride, cards swing in, row leans with scroll speed.
+      document.getElementById('equipment').classList.add('pinwrap');
+      const track = document.getElementById('eqTrack');
+      skewTo = gsap.quickTo(track, 'skewX', { duration: 0.35, ease: 'power2.out' });
+      const distance = () => Math.max(0, track.scrollWidth - innerWidth);
+      const slide = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: '#equipment', start: 'top top', end: () => `+=${distance() * 1.3}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 } });
+      gsap.utils.toArray('#eqTrack .eq').forEach((el, i) => {
+        gsap.fromTo(el, { yPercent: i % 2 ? 24 : -24, rotation: i % 2 ? 8 : -8, scale: 0.75 }, { yPercent: 0, rotation: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: slide, start: 'left 105%', end: 'left 50%', scrub: true } });
+      });
+      return () => { skewTo = null; document.getElementById('equipment').classList.remove('pinwrap'); };
+    });
+    mm.add('(max-width: 760px)', () => {
+      gsap.from('#eqTrack .eq', { y: 100, rotation: 6, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'back.out(1.4)', scrollTrigger: { trigger: '#eqTrack', start: 'top 85%', once: true } });
+    });
+
+    // Crash panels: giant words smash in from huge and the screen holds.
+    gsap.utils.toArray('.crash').forEach((el, i) => {
+      gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: '+=130%', pin: true, scrub: 0.5, anticipatePin: 1 } })
+        .fromTo(el.querySelector('.crash-t'), { scale: 11, rotation: i ? 720 : -720 }, { scale: 1, rotation: 0, duration: 1, ease: 'power3.in' })
+        .to(el, { x: 14, duration: 0.03, yoyo: true, repeat: 5 })
+        .fromTo(el.querySelector('.crash-b'), { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' })
+        .to({}, { duration: 0.2 });
+    });
+
+    // Overload: bursts open as a growing circle, then the staircase builds.
+    gsap.fromTo('#overload', { clipPath: 'circle(0% at 50% 100%)' }, { clipPath: 'circle(150% at 50% 100%)', ease: 'power1.in', scrollTrigger: { trigger: '#overload', start: 'top 100%', end: 'top 10%', scrub: 0.5 } });
+    gsap.fromTo('#stairs .bar', { scaleY: 0 }, { scaleY: 1, stagger: 0.25, ease: 'power2.out', scrollTrigger: { trigger: '#stairs', start: 'top 85%', end: 'bottom 60%', scrub: 0.6 } });
+    gsap.fromTo('#stairs .bar > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.12, scrollTrigger: { trigger: '#stairs', start: 'top 60%', end: 'bottom 55%', scrub: 0.6 } });
+
+    // Tabs, FAQ and sources slide in.
+    gsap.from('#splitTabs button', { x: -80, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'back.out(2)', scrollTrigger: { trigger: '#splitTabs', start: 'top 88%', once: true } });
+    gsap.from('#faqList details', { x: 120, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '#faqList', start: 'top 85%', once: true } });
+    gsap.from('.src li', { x: -120, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'power3.out', scrollTrigger: { trigger: '.src', start: 'top 88%', once: true } });
+    gsap.from('.safe-pop, #safeList .card', { scale: 0.6, opacity: 0, stagger: 0.05, duration: 0.6, ease: 'back.out(2)', scrollTrigger: { trigger: '#safeList', start: 'top 85%', once: true } });
+    gsap.fromTo('.foot-big', { xPercent: 20 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+    gsap.utils.toArray('.ghost-word').forEach((g) => gsap.fromTo(g, { yPercent: 60 }, { yPercent: -20, ease: 'none', scrollTrigger: { trigger: g.parentElement, scrub: true } }));
+
+    // Buttons lean toward the cursor.
+    if (matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.btn').forEach((b) => {
+        const x = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3.out' }), y = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3.out' });
+        b.addEventListener('pointermove', (e) => { const box = b.getBoundingClientRect(); x((e.clientX - box.left - box.width / 2) * 0.35); y((e.clientY - box.top - box.height / 2) * 0.35); });
+        b.addEventListener('pointerleave', () => { x(0); y(0); });
+      });
+    }
+
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    addEventListener('load', () => ScrollTrigger.refresh());
+    requestAnimationFrame(frame);
+  }
+</script>
+</body>
+</html>
