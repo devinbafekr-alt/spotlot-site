@@ -355,6 +355,16 @@
     .stairs { height: 380px; }
   }
   @media (max-width: 420px) { .lib { grid-template-columns: 1fr; } .g4 { grid-template-columns: 1fr; } }
+  /* Presentation mode: small floating auto-scroll control */
+  #present { position: fixed; left: clamp(12px, 2vw, 24px); bottom: clamp(12px, 2vw, 24px); z-index: 55; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 11, .78); border: 1px solid var(--line); backdrop-filter: blur(10px); font-size: 13px; font-weight: 700; }
+  #present button { min-height: 36px; padding: 6px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+  #present .pp { display: inline-flex; align-items: center; gap: 8px; }
+  #present .pp i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--volt); color: var(--ink); font-size: 10px; }
+  #present.on .pp { background: var(--volt); color: var(--ink); }
+  #present.on .pp i { background: var(--ink); color: var(--volt); }
+  #present .sp { display: none; padding: 6px 10px; color: var(--muted); }
+  #present.on .sp { display: inline-block; }
+  #present .sp.on { color: var(--bone); background: var(--ink-3); }
   @media (prefers-reduced-motion: reduce) {
     .marquee div { animation: none; }
     .flip-in, #menu, #menu a, #modal .sheet { transition: none; }
@@ -744,6 +754,11 @@
     <p>Learn the basics · Train with confidence · Build healthy habits</p>
   </div>
 </footer>
+
+<div id="present" role="group" aria-label="Presentation auto-scroll">
+  <button class="pp" id="ppBtn" aria-pressed="false"><i>▶</i><span>For presentation</span></button>
+  <button class="sp" data-sp="0.5">0.5×</button><button class="sp on" data-sp="1">1×</button><button class="sp" data-sp="2">2×</button>
+</div>
 
 <div id="modal" aria-hidden="true">
   <div class="shade" data-close></div>
@@ -1203,6 +1218,49 @@ $('#menu').addEventListener('click', (e) => {
   const t = document.querySelector(a.getAttribute('href'));
   setTimeout(() => t && (a.getAttribute('href') === '#top' ? scrollTo({ top: 0 }) : t.scrollIntoView()), 350);
 });
+
+// Presentation mode: scrolls the whole page by itself. Any wheel, touch or key press hands control back.
+{
+  const box = $('#present'), btn = $('#ppBtn');
+  const BASE = 140; // pixels per second at 1x
+  let on = false, speed = 1, pos = 0, last = 0, raf = 0;
+  const step = (t) => {
+    const dt = Math.min((t - last) / 1000, 0.05);
+    last = t;
+    pos += BASE * speed * dt;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (pos >= max) { scrollTo({ top: max, behavior: 'instant' }); stop(); return; }
+    scrollTo({ top: pos, behavior: 'instant' });
+    raf = requestAnimationFrame(step);
+  };
+  const start = () => {
+    if (modal.classList.contains('open')) closeEx();
+    setMenu(false);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    pos = scrollY >= max - 2 ? 0 : scrollY;
+    if (pos === 0) scrollTo({ top: 0, behavior: 'instant' });
+    on = true; last = performance.now();
+    box.classList.add('on'); btn.setAttribute('aria-pressed', 'true');
+    btn.querySelector('i').textContent = '❚❚'; btn.querySelector('span').textContent = 'Pause';
+    raf = requestAnimationFrame(step);
+  };
+  function stop() {
+    on = false; cancelAnimationFrame(raf);
+    box.classList.remove('on'); btn.setAttribute('aria-pressed', 'false');
+    btn.querySelector('i').textContent = '▶'; btn.querySelector('span').textContent = 'For presentation';
+  }
+  btn.addEventListener('click', () => (on ? stop() : start()));
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sp]');
+    if (!b) return;
+    speed = +b.dataset.sp;
+    box.querySelectorAll('.sp').forEach((x) => x.classList.toggle('on', x === b));
+  });
+  const takeOver = () => { if (on) stop(); };
+  addEventListener('wheel', takeOver, { passive: true });
+  addEventListener('touchstart', (e) => { if (!e.target.closest('#present')) takeOver(); }, { passive: true });
+  addEventListener('keydown', (e) => { if (on && !e.target.closest('#present')) stop(); });
+}
 
 // Scroll progress + plain-page nav
 const nav = $('#nav'), bar = $('#progress');
